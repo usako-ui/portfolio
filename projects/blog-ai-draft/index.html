@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI でブログ記事を作り WordPress に下書き保存するツール｜作品目次｜Misako</title>
+    <meta name="description" content="スプレッドシートにテーマを入れると、AI が記事を書き、WordPress に下書きとして保存する GAS の仕組みです。" />
+    <link rel="icon" href="../../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../assets/style.css" />
+    <script src="../../assets/wrap.js" defer></script>
+  </head>
+  <body>
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-document" viewBox="0 0 24 24"><path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4M13 3l5 5M13 3v5h5" /><circle cx="16" cy="16" r="3" /><path d="M18.3 18.3 21 21" /></symbol>
+    </svg>
+
+    <div class="frame-top" aria-hidden="true"></div>
+
+    <header class="page-head">
+      <div class="page-head-inner">
+        <p class="breadcrumb"><a href="../../">← 作品目次へ戻る</a></p>
+        <div class="work-meta">
+          <span class="cat-label cat-document"><svg class="ic"><use href="#i-document" /></svg>文書の検索・整理・資料づくり</span><span class="kubun">法人向けの集客担当を想定した制作</span>
+        </div>
+        <h1>AI でブログ記事を作り WordPress に下書き保存するツール</h1>
+        <ul class="tags"><li>Google＋AI</li><li>GAS</li><li>Claude API</li><li>WordPress</li></ul>
+      </div>
+    </header>
+
+    <main class="container detail">
+      <dl class="detail-summary">
+        <dt>困りごと</dt>
+        <dd>ブログ記事を1本書くたびに、構成から下書きまでに時間がかかり、更新が続かない。</dd>
+        <dt>できること</dt>
+        <dd>スプレッドシートにテーマを入れると、AI が記事を書き、WordPress に下書きとして保存します。記事ごとの進み具合も、スプレッドシートで確かめられます。</dd>
+      </dl>
+
+      <ul class="toc" aria-label="このページの目次">
+        <li><a href="#features">主な機能</a></li>
+        <li><a href="#screens">画面</a></li>
+        <li><a href="#flow">仕組みの流れ</a></li>
+        <li><a href="#ideas">工夫したこと</a></li>
+        <li><a href="#tech">使った技術</a></li>
+        <li><a href="#next">今後の拡張</a></li>
+        <li><a href="#code">コード</a></li>
+      </ul>
+
+      <h2 id="features">主な機能</h2>
+      <table>
+        <thead><tr><th>機能</th><th>中身</th></tr></thead>
+        <tbody>
+          <tr><td>2つの操作方法</td><td>スプレッドシートのメニューか、Web の画面のボタンから記事を作れます。どちらを使っても、できる記事も保存先も同じです</td></tr>
+          <tr><td>記事の構成の自動の作成</td><td>タイトル・導入・見出し3つ・まとめの構成で書きます</td></tr>
+          <tr><td>文体を合わせる</td><td>登録したサンプルの記事の語り口を読み取り、同じ調子で書きます</td></tr>
+          <tr><td>説明文の作成</td><td>検索結果に出る説明文も、記事と一緒に作ります</td></tr>
+          <tr><td>表や図での見せ方</td><td>比較・手順・変化がある所は、表・カード・フロー図にして出します。大事な言葉は太字や色で強調します</td></tr>
+          <tr><td>出典の記載</td><td>法令や制度にふれる内容は、Web 検索で確かめて、記事の終わりに出典の URL を書きます</td></tr>
+          <tr><td>WordPress に下書き保存</td><td>下書きとして保存し、保存した記事の URL をシートに自動で書き込みます。自動で公開はしません</td></tr>
+          <tr><td>進み具合の管理</td><td>「未処理・生成中・完了・投稿済み・エラー」の状態を、自動で記録して表示します</td></tr>
+          <tr><td>参考記事とひな形の管理</td><td>複数を登録して、キーワードごとに切り替えられます</td></tr>
+          <tr><td>実行の記録</td><td>実行のたびに、結果とエラーの内容を専用のシートに残します</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="screens">画面</h2>
+      <figure>
+        <img src="images/dashboard.png" alt="ダッシュボードの画面。未処理・生成中・完了・投稿済みの件数と、最近の生成の履歴が並んでいる" loading="lazy" />
+        <figcaption>ダッシュボード（テストのデータ）</figcaption>
+      </figure>
+
+      <h2 id="flow">仕組みの流れ</h2>
+      <pre>担当者が、どちらかの方法で記事づくりを始める
+   ├─ スプレッドシートで行を選び、メニューから実行する
+   └─ Web の画面で「生成する」ボタンを押す
+ここから自動で
+   ① スプレッドシートから、キーワード・参考記事・ひな形を読む
+   ② GAS が AI に、記事の本文・タイトル・説明文を書かせる
+   ③ WordPress に下書きとして保存する（ここで自動の処理は終わり）
+担当者が、内容を確かめて直し、自分で公開する</pre>
+
+      <h2 id="ideas">工夫したこと</h2>
+      <h3>文体をサンプルから合わせる</h3>
+      <p>AI らしい硬い文章にならないように、登録したサンプルの記事と同じ語り口で書きます。担当者が直す手間を減らすためです。</p>
+      <h3>見やすい形を最初から作る</h3>
+      <p>文字だけの記事は読まれにくいので、表・カード・フロー図を書く時点で組み込みます。大事な言葉は太字や色で強調して、流し読みでも要点が伝わるようにしています。</p>
+      <h3>WordPress には下書きまでにする</h3>
+      <p>AI の出力をそのまま公開しないように、保存は下書きだけにしています。公開するかどうかは、必ず人が決めます。</p>
+      <h3>設定をコードから分けている</h3>
+      <p>AI の変更や接続先の変更を、コードを書き換えずにできます。API キーもコードには入れていません。</p>
+      <h3>列の並びが変わっても動く</h3>
+      <p>スプレッドシートの列は、位置ではなく見出しの名前で見分けます。列を並べ替えても、動きが壊れません。</p>
+      <h3>使う人に合わせて操作を選べる</h3>
+      <p>スプレッドシートに慣れた人はシートから、シートを直接さわりたくない人やスマホで使いたい人は Web の画面から使えます。</p>
+
+      <h2 id="tech">使った技術</h2>
+      <table>
+        <thead><tr><th>分類</th><th>技術</th></tr></thead>
+        <tbody>
+          <tr><td>データの管理・操作の画面</td><td>Google スプレッドシート</td></tr>
+          <tr><td>処理の実行</td><td>Google Apps Script</td></tr>
+          <tr><td>記事の執筆</td><td>Claude API</td></tr>
+          <tr><td>WordPress との連携</td><td>WordPress REST API</td></tr>
+          <tr><td>Web の画面</td><td>GAS の Web アプリ</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="next">今後の拡張</h2>
+      <ul>
+        <li>複数の記事のまとめての生成</li>
+        <li>アイキャッチ画像の自動の設定</li>
+        <li>生成の完了とエラーの Slack への通知</li>
+        <li>承認を通った記事だけの自動の公開</li>
+      </ul>
+
+      <h2 id="code">コード</h2>
+      <p><a href="https://github.com/usako-ui/Blog-AI-Generator">コードを見る（GitHub）→</a></p>
+
+      <p class="back-link"><a href="../../">← 作品目次へ戻る</a></p>
+    </main>
+
+    <footer class="site-footer">
+      <p class="name">Misako</p>
+      <p class="role">AI Automation Engineer</p>
+      <p class="copyright">© 2026 Misako</p>
+    </footer>
+  </body>
+</html>

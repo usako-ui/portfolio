@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>問い合わせの集約と AI の分類・クレームの通知｜作品目次｜Misako</title>
+    <meta name="description" content="LINE と Gmail の問い合わせを Slack に集め、AI が5つに分け、クレームは管理者の LINE にすぐ知らせる仕組みです。" />
+    <link rel="icon" href="../../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../assets/style.css" />
+    <script src="../../assets/wrap.js" defer></script>
+  </head>
+  <body>
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-inquiry" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" /></symbol>
+    </svg>
+
+    <div class="frame-top" aria-hidden="true"></div>
+
+    <header class="page-head">
+      <div class="page-head-inner">
+        <p class="breadcrumb"><a href="../../">← 作品目次へ戻る</a></p>
+        <div class="work-meta">
+          <span class="cat-label cat-inquiry"><svg class="ic"><use href="#i-inquiry" /></svg>問い合わせ対応・AIチャット</span><span class="kubun">不動産管理会社を想定した制作</span>
+        </div>
+        <h1>問い合わせの集約と AI の分類・クレームの通知</h1>
+        <ul class="tags"><li>Webアプリ＋AI</li><li>Next.js</li><li>Supabase</li><li>Gemini API</li><li>Slack</li><li>LINE</li><li>Gmail</li></ul>
+      </div>
+    </header>
+
+    <main class="container detail">
+      <dl class="detail-summary">
+        <dt>困りごと</dt>
+        <dd>LINE とメールの問い合わせを別々に確かめていて、見落としや、クレームへの対応の遅れが起きる。</dd>
+        <dt>できること</dt>
+        <dd>LINE と Gmail の問い合わせを Slack に集め、AI が賃貸・売買・内見・クレーム・要確認の5つに分けます。クレームは管理者の LINE にすぐ知らせます。</dd>
+        <dt>デモ</dt>
+        <dd><a href="https://multichannel-notification-ai-dev.vercel.app/">デモを開く</a>。ご自身の Gemini の APIキー（AI を使うための鍵）を入れて、実際の AI の動きを試せるデモです。</dd>
+      </dl>
+
+      <ul class="toc" aria-label="このページの目次">
+        <li><a href="#features">主な機能</a></li>
+        <li><a href="#screens">画面</a></li>
+        <li><a href="#flow">仕組みの流れ</a></li>
+        <li><a href="#ideas">工夫したこと</a></li>
+        <li><a href="#tech">使った技術</a></li>
+        <li><a href="#code">コード</a></li>
+      </ul>
+
+      <h2 id="features">主な機能</h2>
+      <table>
+        <thead><tr><th>機能</th><th>中身</th></tr></thead>
+        <tbody>
+          <tr><td>問い合わせの集約</td><td>LINE 公式アカウントと Gmail に届いた問い合わせを、Slack の5つのチャンネルに自動で振り分けます</td></tr>
+          <tr><td>AI の自動の分類</td><td>問い合わせを、賃貸・売買・内見・クレーム・要確認の5つに AI が分けます</td></tr>
+          <tr><td>クレームの通知</td><td>クレームと判断した問い合わせは、管理者の個人の LINE にすぐ知らせ、Slack のクレーム用チャンネルにも投稿します</td></tr>
+          <tr><td>関係のない文の扱い</td><td>問い合わせと関係のない文は、「要確認」に分けます</td></tr>
+          <tr><td>紛らわしい言い方への対応</td><td>「緊急ではありません」のように急ぎを打ち消す言い方は、通常の問い合わせとして扱います</td></tr>
+          <tr><td>重複した通知の防止</td><td>同じ問い合わせを2回通知しないようにしています</td></tr>
+          <tr><td>Slack に送れない時の対応</td><td>3回やり直しても送れない時は、管理者の LINE にお知らせします。お知らせは、専門でない人でも対応できる日本語で書いています</td></tr>
+          <tr><td>送信者の表示</td><td>Slack の投稿に、送信元（LINE か Gmail か）と送信者の名前を付けます</td></tr>
+          <tr><td>AI の分類のデモ</td><td>賃貸・売買・内見・クレームのサンプル4種か、自由な入力で、分類の結果を試せます</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="screens">画面</h2>
+      <figure>
+        <img src="images/slack-sample.png" alt="Slack の画面の見本。問い合わせが分類ごとのチャンネルに届き、クレームは LINE にも知らされている" loading="lazy" />
+        <figcaption>Slack に分類されて届く様子（紹介ページの見本の一部・送信者の名前は隠しています）</figcaption>
+      </figure>
+
+      <h2 id="flow">仕組みの流れ</h2>
+      <pre>お客様
+   ├─ LINE 公式アカウント → Webアプリ（Next.js）に届く
+   └─ Gmail（専用のラベル）→ 新着の知らせ（Pub/Sub）→ Webアプリに届く
+
+Webアプリで、急ぎのキーワードかどうかを判定
+   ├─ クレーム系 → その場ですぐに
+   │     ├─ 管理者の個人の LINE に知らせる
+   │     └─ Slack のクレーム用チャンネルに投稿する
+   └─ 通常 → データベース（Supabase）にためる
+         └─ 定期の処理（GitHub Actions）で
+              ├─ AI（Gemini）が5つに分ける
+              └─ Slack の賃貸・売買・内見・要確認のチャンネルに投稿する</pre>
+
+      <h2 id="ideas">工夫したこと</h2>
+      <h3>クレームは、急ぐ道と通常の道を分ける</h3>
+      <p>クレームは定期の処理を通さず、届いたその場で LINE に知らせます。通常の問い合わせはデータベースにためてから AI で分類するので、AI の利用の制限にも対応できます。</p>
+      <h3>紛らわしい文にも配慮する</h3>
+      <p>急ぎを打ち消す言い方や、問い合わせと関係のない文でも、正しい行き先に分けられるようにしています。</p>
+      <h3>同じ通知を2回出さない</h3>
+      <p>問い合わせごとの識別子が同じものは重複として扱い、どの経路でも2回通知しないようにしています。</p>
+      <h3>Slack が使えない時にも気づける</h3>
+      <p>Slack への投稿が3回続けて失敗した時は、管理者の LINE にお知らせします。Slack 自体が止まっていても、気づけるようにしています。</p>
+      <h3>外から勝手に動かされないようにする</h3>
+      <p>LINE から届く知らせは、本物かどうかを署名で確かめます。定期の処理の呼び出しにも、合言葉のようなキーを付けて守っています。サーバー専用のキーはブラウザには渡しません。</p>
+      <h3>デモで入力したキーを残さない</h3>
+      <p>デモの APIキーはブラウザから直接 Google に送られ、このサイトのサーバーには保存されません。入力した文章も分類の結果も、記録しません。</p>
+
+      <h2 id="tech">使った技術</h2>
+      <table>
+        <thead><tr><th>分類</th><th>技術</th></tr></thead>
+        <tbody>
+          <tr><td>画面とサーバー</td><td>Next.js（App Router）・TypeScript・Tailwind CSS</td></tr>
+          <tr><td>データベース</td><td>Supabase（PostgreSQL・行ごとのアクセス制限）</td></tr>
+          <tr><td>AI</td><td>Gemini API</td></tr>
+          <tr><td>通知</td><td>Slack Web API・LINE Messaging API</td></tr>
+          <tr><td>メールの受信</td><td>Gmail・Google Cloud Pub/Sub</td></tr>
+          <tr><td>定期の実行</td><td>GitHub Actions</td></tr>
+          <tr><td>公開</td><td>Vercel</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="code">コード</h2>
+      <p><a href="https://github.com/usako-ui/multichannel-notification-ai-portfolio">コードを見る（GitHub）→</a></p>
+
+      <p class="back-link"><a href="../../">← 作品目次へ戻る</a></p>
+    </main>
+
+    <footer class="site-footer">
+      <p class="name">Misako</p>
+      <p class="role">AI Automation Engineer</p>
+      <p class="copyright">© 2026 Misako</p>
+    </footer>
+  </body>
+</html>

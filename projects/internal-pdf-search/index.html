@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>社内の PDF をチャットで探せる AI｜作品目次｜Misako</title>
+    <meta name="description" content="登録した社内の PDF に質問すると、AI が答えと根拠（文書名・ページ）を示す仕組みです。" />
+    <link rel="icon" href="../../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../assets/style.css" />
+    <script src="../../assets/wrap.js" defer></script>
+  </head>
+  <body>
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-document" viewBox="0 0 24 24"><path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4M13 3l5 5M13 3v5h5" /><circle cx="16" cy="16" r="3" /><path d="M18.3 18.3 21 21" /></symbol>
+    </svg>
+
+    <div class="frame-top" aria-hidden="true"></div>
+
+    <header class="page-head">
+      <div class="page-head-inner">
+        <p class="breadcrumb"><a href="../../">← 作品目次へ戻る</a></p>
+        <div class="work-meta">
+          <span class="cat-label cat-document"><svg class="ic"><use href="#i-document" /></svg>文書の検索・整理・資料づくり</span><span class="kubun">約50人の会社を想定した制作</span>
+        </div>
+        <h1>社内の PDF をチャットで探せる AI</h1>
+        <ul class="tags"><li>Webアプリ＋AI</li><li>Next.js</li><li>Supabase</li><li>Gemini API</li></ul>
+      </div>
+    </header>
+
+    <main class="container detail">
+      <dl class="detail-summary">
+        <dt>困りごと</dt>
+        <dd>社内の規程や手順書がどこにあるか分からず、探すのに時間がかかったり、先輩に何度も聞いたりしてしまう。</dd>
+        <dt>できること</dt>
+        <dd>登録した PDF に質問すると、AI が答えと根拠（文書名・ページ）を示します。書かれていないことには「確認できませんでした」と答えます。</dd>
+        <dt>デモ</dt>
+        <dd><a href="https://rag-internal-document-search-portfo.vercel.app/">デモを開く</a>。ご自身の Gemini の APIキー（AI を使うための鍵）を入れて、実際の AI の動きを試せるデモです。</dd>
+      </dl>
+
+      <ul class="toc" aria-label="このページの目次">
+        <li><a href="#features">主な機能</a></li>
+        <li><a href="#screens">画面</a></li>
+        <li><a href="#flow">仕組みの流れ</a></li>
+        <li><a href="#ideas">工夫したこと</a></li>
+        <li><a href="#tech">使った技術</a></li>
+        <li><a href="#next">今後の拡張</a></li>
+        <li><a href="#code">コード</a></li>
+      </ul>
+
+      <h2 id="features">主な機能</h2>
+      <table>
+        <thead><tr><th>機能</th><th>中身</th></tr></thead>
+        <tbody>
+          <tr><td>PDF の登録</td><td>文書管理の画面で、PDF をドラッグして置くか、ファイルを選んで登録します。登録した PDF の更新と削除もできます</td></tr>
+          <tr><td>処理の状況の表示</td><td>「アップロード済み」「テキスト抽出中」「検索用データを作成中」「検索可能」と、段階を追って表示します</td></tr>
+          <tr><td>エラーの案内</td><td>画像だけの PDF、大きすぎるファイル、PDF ではないファイルは、原因と次にすることを画面に出します</td></tr>
+          <tr><td>質問への回答</td><td>質問すると、登録した文書の内容だけを根拠に AI が答えます</td></tr>
+          <tr><td>出典の表示</td><td>回答のすぐ下に、文書名・ページ・参照した箇所を表示します。押すと、該当する本文を開けます</td></tr>
+          <tr><td>該当なしの応答</td><td>根拠が見つからない時は決まった文を返し、出典の欄は出しません</td></tr>
+          <tr><td>文書の検索</td><td>管轄の部署やキーワードで、登録した文書を絞り込めます</td></tr>
+          <tr><td>質問の履歴</td><td>自分の質問の履歴だけを見られます</td></tr>
+          <tr><td>設定</td><td>履歴の表示件数・回答の長さ・検索する件数を決められます</td></tr>
+          <tr><td>社内の人だけが使える</td><td>社内のメールアドレスのアカウントだけが、ログインして使えます</td></tr>
+          <tr><td>デモ</td><td>ログインなしで、サンプルの社内文書5件に質問できます</td></tr>
+          <tr><td>画面の大きさへの対応</td><td>パソコン・タブレット・スマートフォンのそれぞれで使いやすい画面にしています</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="screens">画面</h2>
+      <figure>
+        <img src="images/chat-answer.png" alt="チャットの画面。在宅勤務手当の質問に、AI の回答と、根拠になった文書名・ページが並んでいる" loading="lazy" />
+        <figcaption>回答と出典（テストのデータ）</figcaption>
+      </figure>
+      <figure>
+        <img src="images/documents.png" alt="文書管理の画面。PDF をアップロードする欄と、登録済みの文書の一覧が並んでいる" loading="lazy" />
+        <figcaption>文書管理（テストのデータ）</figcaption>
+      </figure>
+      <figure class="portrait">
+        <img src="images/mobile-chat.png" alt="スマートフォンのチャットの画面。質問の例が3つ並び、下にメニューがある" loading="lazy" />
+        <figcaption>スマートフォンでのチャット</figcaption>
+      </figure>
+
+      <h2 id="flow">仕組みの流れ</h2>
+      <pre>PDF を登録する（担当者）
+   └─ 社内の人かどうかを確かめる
+        ① PDF から文章を取り出す
+        ② 見出しの区切りで、文章を分ける
+        ③ 分けた文章ごとに、検索用のデータを作る
+        ④ 保存して「検索可能」にする
+
+質問する（社員）
+   └─ 社内の人かどうかを確かめる
+        ① 質問も、検索用のデータにする
+        ② 意味の近い文章を、登録した文書から探す
+        ③ 近い文章がなければ「確認できませんでした」と返す
+        ④ あれば、その文章だけを根拠に AI（Gemini）が答える
+        ⑤ 文書名・ページを添えて表示し、質問を履歴に残す</pre>
+
+      <h2 id="ideas">工夫したこと</h2>
+      <h3>書かれていないことは答えない</h3>
+      <p>根拠になる文章が見つからない時や、AI が根拠なしと判断した時は、推測せずに「該当する情報を社内文書から確認できませんでした。」と返します。書かれていないことをそれらしく答えると、社員が誤った手続きをしてしまうおそれがあるためです。</p>
+      <h3>回答には必ず根拠を付ける</h3>
+      <p>回答の下に、文書名・ページ・参照した箇所を出します。社員が、原文を自分で確かめられるようにしています。</p>
+      <h3>見出しの区切りで文章を分ける</h3>
+      <p>文章を分ける位置を見直しました。手順の途中で分かれていたために、答えられなかった質問があったからです。見出しの区切りで分けるようにして、その質問にも答えられるようになりました。</p>
+      <h3>社外の人が見られない仕組みを重ねる</h3>
+      <p>アカウントを作る入口、ログイン、画面や機能へのアクセス、データベースの4か所で、社内のメールアドレスだけに限っています。アプリを通さずにデータベースを直接呼び出された場合でも、見られないようにするためです。</p>
+      <h3>できる範囲をはっきりさせる</h3>
+      <p>今回は、確かめることを絞るために、登録できるのを PDF だけにしました。確かめていない範囲を「できます」と言わないよう、対応する範囲をはっきり決めています。</p>
+      <h3>デモで入力したキーを残さない</h3>
+      <p>デモで入力した APIキーは、ブラウザの中だけで使い、サーバーには送りません。タブを閉じると消えます。</p>
+
+      <h2 id="tech">使った技術</h2>
+      <table>
+        <thead><tr><th>分類</th><th>技術</th></tr></thead>
+        <tbody>
+          <tr><td>画面とサーバー</td><td>Next.js（App Router）・TypeScript</td></tr>
+          <tr><td>データベース</td><td>Supabase（PostgreSQL・pgvector（意味の近さで探す仕組み）・行ごとのアクセス制限）</td></tr>
+          <tr><td>ログイン</td><td>Supabase Auth（メールの確認つき）</td></tr>
+          <tr><td>AI</td><td>Gemini API（回答の生成と、検索用データの作成）</td></tr>
+          <tr><td>PDF の読み取り</td><td>pdf-parse</td></tr>
+          <tr><td>画面のデザイン</td><td>CSS Modules</td></tr>
+          <tr><td>公開</td><td>Vercel</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="next">今後の拡張</h2>
+      <ul>
+        <li>Word・Confluence の文書の登録</li>
+        <li>部署ごとに、見られる文書を分ける</li>
+        <li>Slack から質問できるようにする</li>
+        <li>文書の更新を自動で反映する</li>
+        <li>質問の記録と分析の管理画面</li>
+        <li>紙をスキャンした PDF の文字の読み取り（OCR）</li>
+      </ul>
+
+      <h2 id="code">コード</h2>
+      <p><a href="https://github.com/usako-ui/rag-internal-document-search-portfolio">コードを見る（GitHub）→</a></p>
+
+      <p class="back-link"><a href="../../">← 作品目次へ戻る</a></p>
+    </main>
+
+    <footer class="site-footer">
+      <p class="name">Misako</p>
+      <p class="role">AI Automation Engineer</p>
+      <p class="copyright">© 2026 Misako</p>
+    </footer>
+  </body>
+</html>

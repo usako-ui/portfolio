@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LINE の学習記録サポート｜作品目次｜Misako</title>
+    <meta name="description" content="LINE に勉強の内容を送ると、AI が要点を整理してスプレッドシートに記録し、次にやることも提案する仕組みです。" />
+    <link rel="icon" href="../../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../assets/style.css" />
+    <script src="../../assets/wrap.js" defer></script>
+  </head>
+  <body>
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-document" viewBox="0 0 24 24"><path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4M13 3l5 5M13 3v5h5" /><circle cx="16" cy="16" r="3" /><path d="M18.3 18.3 21 21" /></symbol>
+    </svg>
+
+    <div class="frame-top" aria-hidden="true"></div>
+
+    <header class="page-head">
+      <div class="page-head-inner">
+        <p class="breadcrumb"><a href="../../">← 作品目次へ戻る</a></p>
+        <div class="work-meta">
+          <span class="cat-label cat-document"><svg class="ic"><use href="#i-document" /></svg>文書の検索・整理・資料づくり</span><span class="kubun">身近な人の学習を想定した制作</span>
+        </div>
+        <h1>LINE の学習記録サポート</h1>
+        <ul class="tags"><li>Google＋AI</li><li>GAS</li><li>Gemini API</li><li>LINE</li></ul>
+      </div>
+    </header>
+
+    <main class="container detail">
+      <dl class="detail-summary">
+        <dt>困りごと</dt>
+        <dd>勉強した内容の整理が続かず、あとで見返したい時に探せない。</dd>
+        <dt>できること</dt>
+        <dd>LINE に今日の勉強の内容を送ると、AI が要点を整理してスプレッドシートに記録し、次にやることも提案します。過去の記録から探すこともできます。</dd>
+      </dl>
+
+      <ul class="toc" aria-label="このページの目次">
+        <li><a href="#features">主な機能</a></li>
+        <li><a href="#screens">画面</a></li>
+        <li><a href="#flow">仕組みの流れ</a></li>
+        <li><a href="#tech">使った技術</a></li>
+        <li><a href="#code">コード</a></li>
+      </ul>
+
+      <h2 id="features">主な機能</h2>
+      <table>
+        <thead><tr><th>機能</th><th>中身</th></tr></thead>
+        <tbody>
+          <tr><td>学習内容の整理</td><td>「今日の勉強の内容」「やったこと」「質問したいこと」などを送ると、AI が内容を読み取ります</td></tr>
+          <tr><td>要点と次にやることの提案</td><td>重要なポイントを取り出し、次にやるとよい内容を提案します</td></tr>
+          <tr><td>スプレッドシートへの記録</td><td>学習の記録を、スプレッドシートに保存します</td></tr>
+          <tr><td>過去の記録の検索</td><td>過去の記録から探して、要点をまとめます</td></tr>
+          <tr><td>簡単なダッシュボード</td><td>GAS のサイドバーで、記録の状況を見られます</td></tr>
+          <tr><td>LINE との連携</td><td>いつもの LINE のトーク画面から、そのまま使えます</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="screens">画面</h2>
+      <figure>
+        <img src="images/line-chat.png" alt="LINE のトーク画面。写真を送ると、画像を受け取ったことと、ノートができたことが返ってくる" loading="lazy" />
+        <figcaption>LINE のトーク画面（送った写真とノートの中身は隠しています）</figcaption>
+      </figure>
+
+      <h2 id="flow">仕組みの流れ</h2>
+      <pre>LINE に、勉強の内容を送る
+   └─ LINE から GAS に、メッセージが届く（Webhook）
+ここから自動で
+   ① GAS が AI（Gemini）に、内容を読み取らせる
+   ② 学習の記録を、スプレッドシートに保存する
+   ③ LINE に、整理した内容を返信する</pre>
+
+      <h2 id="tech">使った技術</h2>
+      <table>
+        <thead><tr><th>分類</th><th>技術</th></tr></thead>
+        <tbody>
+          <tr><td>自動化</td><td>Google Apps Script</td></tr>
+          <tr><td>AI</td><td>Gemini API</td></tr>
+          <tr><td>データの管理</td><td>Google スプレッドシート</td></tr>
+          <tr><td>メッセージの送受信</td><td>LINE Messaging API</td></tr>
+          <tr><td>簡単なダッシュボード</td><td>GAS のサイドバー</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="code">コード</h2>
+      <p>中心の処理は非公開です（公開しているのは仮のコードです）。</p>
+      <p><a href="https://github.com/usako-ui/GAS-study-support-bot">コードを見る（GitHub）→</a></p>
+
+      <p class="back-link"><a href="../../">← 作品目次へ戻る</a></p>
+    </main>
+
+    <footer class="site-footer">
+      <p class="name">Misako</p>
+      <p class="role">AI Automation Engineer</p>
+      <p class="copyright">© 2026 Misako</p>
+    </footer>
+  </body>
+</html>

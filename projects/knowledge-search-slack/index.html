@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>社内文書の検索 AI と Slack ボット｜作品目次｜Misako</title>
+    <meta name="description" content="Slack や画面から普段の言葉で質問すると、AI が社内文書から出典つきで答える仕組みです。" />
+    <link rel="icon" href="../../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../assets/style.css" />
+    <script src="../../assets/wrap.js" defer></script>
+  </head>
+  <body>
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-document" viewBox="0 0 24 24"><path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4M13 3l5 5M13 3v5h5" /><circle cx="16" cy="16" r="3" /><path d="M18.3 18.3 21 21" /></symbol>
+    </svg>
+
+    <div class="frame-top" aria-hidden="true"></div>
+
+    <header class="page-head">
+      <div class="page-head-inner">
+        <p class="breadcrumb"><a href="../../">← 作品目次へ戻る</a></p>
+        <div class="work-meta">
+          <span class="cat-label cat-document"><svg class="ic"><use href="#i-document" /></svg>文書の検索・整理・資料づくり</span><span class="kubun">コンサル会社を想定した制作</span>
+        </div>
+        <h1>社内文書の検索 AI と Slack ボット</h1>
+        <ul class="tags"><li>Webアプリ＋AI</li><li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>Gemini API</li><li>Slack</li></ul>
+      </div>
+    </header>
+
+    <main class="container detail">
+      <dl class="detail-summary">
+        <dt>困りごと</dt>
+        <dd>たくさんの社内文書がフォルダに分かれていて、必要な資料を探すのに手間がかかる。AI に聞いても根拠が分からないと、仕事の判断に使えない。</dd>
+        <dt>できること</dt>
+        <dd>Slack や画面から普段の言葉で質問すると、AI が社内文書から答え、出典も一緒に示します。</dd>
+        <dt>デモ</dt>
+        <dd><a href="https://consulting-rag-knowledge-lp.vercel.app/">デモを開く</a>（検索と Slack の回答の流れを、ブラウザで体験できます）</dd>
+      </dl>
+
+      <ul class="toc" aria-label="このページの目次">
+        <li><a href="#features">主な機能</a></li>
+        <li><a href="#screens">画面</a></li>
+        <li><a href="#flow">仕組みの流れ</a></li>
+        <li><a href="#ideas">工夫したこと</a></li>
+        <li><a href="#tech">使った技術</a></li>
+        <li><a href="#code">コード</a></li>
+      </ul>
+
+      <h2 id="features">主な機能</h2>
+      <table>
+        <thead><tr><th>機能</th><th>中身</th></tr></thead>
+        <tbody>
+          <tr><td>普段の言葉で検索</td><td>Slack と Web の画面から、普段の言葉で質問できます</td></tr>
+          <tr><td>出典つきの回答</td><td>AI が実際に根拠にした資料を、出典として一緒に示します</td></tr>
+          <tr><td>根拠がない時の返事</td><td>根拠が足りない時は、答えをつくらずに「見つかりませんでした」と返します</td></tr>
+          <tr><td>部署ごとのアクセス制御</td><td>自分の部署の資料だけを検索できます。URL を直接開いても、ほかの部署の文書は取れません</td></tr>
+          <tr><td>文書の取り込み</td><td>Web の画面からアップロードすると、すぐに取り込みます。毎月の定期の取り込みもあります</td></tr>
+          <tr><td>Slack からの質問</td><td>Slack で質問すると、出典つきで答えます。時間がかかる時は Web の画面へ案内します</td></tr>
+          <tr><td>管理者の画面</td><td>ダッシュボード・ユーザー管理・監査ログの画面があります</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="screens">画面</h2>
+      <figure>
+        <img src="images/home.png" alt="検索のホーム画面。質問を入れる検索欄と、自分の部署の資料から検索することが表示されている" loading="lazy" />
+        <figcaption>検索のホーム（テストのデータ）</figcaption>
+      </figure>
+      <figure>
+        <img src="images/search-result.png" alt="検索結果の画面。AI の回答と、根拠にした資料の出典が表示されている" loading="lazy" />
+        <figcaption>検索結果と出典（テストのデータ）</figcaption>
+      </figure>
+      <figure>
+        <img src="images/admin-dashboard.png" alt="管理者のダッシュボードの画面。システムの状態と取り込み状況が表示されている" loading="lazy" />
+        <figcaption>管理者のダッシュボード（テストのデータ）</figcaption>
+      </figure>
+
+      <h2 id="flow">仕組みの流れ</h2>
+      <pre>【文書の取り込み】
+社内文書（PDF・Word）
+   └─ Web からアップロード（すぐに取り込む）／毎月の定期の取り込み
+   └─ 文章を取り出し、小さく区切って、検索用の形に変えて保存する
+
+【質問】
+Slack で質問する／Web の画面で検索する
+   └─ 認可（その人が見てよい文書か）を確かめる
+   └─ 文書から近い内容を探す
+   └─ AI が、根拠になる文書があるかを確かめて答える</pre>
+
+      <h2 id="ideas">工夫したこと</h2>
+      <h3>二重に守るアクセス制御</h3>
+      <p>サーバー側の認可の確認と、データベース側の行ごとのアクセス制御の両方を通った時だけ、データを返します。</p>
+      <h3>根拠を2段階で確かめる</h3>
+      <p>まず内容の近さで文書を絞り、そのうえで AI が「参考の文書にはっきりした根拠があるか」を確かめます。根拠が足りない時は、答えません。</p>
+      <h3>鍵と通信の守り</h3>
+      <p>データベースの強い権限のキーはサーバーだけで使い、ブラウザには公開してよいキーだけを渡します。Slack からの通信は、署名を確かめてから処理します。ログやエラーの文に秘密の情報が混ざらないようにする処理も入れています。</p>
+      <h3>AI の提供元を設定で切り替えられる</h3>
+      <p>使う AI の提供元は、設定を1つ変えるだけで切り替えられます。アプリのコードは直しません。</p>
+
+      <h2 id="tech">使った技術</h2>
+      <table>
+        <thead><tr><th>分類</th><th>技術</th></tr></thead>
+        <tbody>
+          <tr><td>フレームワーク</td><td>Next.js（App Router）</td></tr>
+          <tr><td>言語</td><td>TypeScript</td></tr>
+          <tr><td>データベース・文書の検索</td><td>Supabase（PostgreSQL・pgvector・行ごとのアクセス制御）</td></tr>
+          <tr><td>AI</td><td>Google Gemini API（回答の作成と根拠の確認・文書の検索用の変換）</td></tr>
+          <tr><td>定期の取り込み</td><td>GitHub Actions</td></tr>
+          <tr><td>Slack との連携</td><td>Slack Bolt（署名の確認）</td></tr>
+          <tr><td>公開</td><td>Vercel</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="code">コード</h2>
+      <p><a href="https://github.com/usako-ui/consulting-rag-knowledge-system-portfolio">コードを見る（GitHub）→</a></p>
+
+      <p class="back-link"><a href="../../">← 作品目次へ戻る</a></p>
+    </main>
+
+    <footer class="site-footer">
+      <p class="name">Misako</p>
+      <p class="role">AI Automation Engineer</p>
+      <p class="copyright">© 2026 Misako</p>
+    </footer>
+  </body>
+</html>

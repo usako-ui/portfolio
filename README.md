@@ -8,8 +8,7 @@
 
 - 22件の制作例を、5つのカテゴリ（予約・顧客の管理／記録・集計／問い合わせ対応・AIチャット／文書の検索・整理・資料づくり／通知・連携）に分けて並べています
 - 各作品には「〇〇を想定した制作」「〇〇の依頼で制作」「自分の業務で使用中」などの区分を付けています
-- 各作品の詳細ページ（`projects/〈作品〉/`）で、画面の画像と仕組みを紹介しています。コードを公開している作品は、詳細ページから GitHub のリポジトリへ案内します（詳細ページは順に増やしています）
-- 目次の画像は、実際の画面をもとにした簡略図です。本物の画面は各詳細ページに載せています
+- 各作品の詳細ページ（`projects/〈作品〉/`）で、画面の画像と仕組みを紹介しています。コードを公開している作品は、詳細ページから GitHub のリポジトリへ案内します- 目次の画像は、実際の画面をもとにした簡略図です。本物の画面は各詳細ページに載せています
 
 ## フォルダ
 
@@ -24,6 +23,15 @@
 | 作品 | ページ |
 |---|---|
 | 美容室の LINE 自動応答と管理画面 | [projects/salon-line-ai/](projects/salon-line-ai/) |
+| 問い合わせ対応のチャットボット | [projects/ec-support-chatbot/](projects/ec-support-chatbot/) |
+| 問い合わせの集約と AI の分類・クレームの通知 | [projects/inquiry-hub-ai/](projects/inquiry-hub-ai/) |
+| 社内の PDF をチャットで探せる AI | [projects/internal-pdf-search/](projects/internal-pdf-search/) |
+| 社内文書の検索 AI と Slack ボット | [projects/knowledge-search-slack/](projects/knowledge-search-slack/) |
+| 売上の集計と AI 分析のダッシュボード | [projects/sales-dashboard-ai/](projects/sales-dashboard-ai/) |
+| Googleカレンダーと連動した日程調整 | [projects/calendar-booking/](projects/calendar-booking/) |
+| AI でブログ記事を作り WordPress に下書き保存するツール | [projects/blog-ai-draft/](projects/blog-ai-draft/) |
+| LINE の学習記録サポート | [projects/line-study-log/](projects/line-study-log/) |
+| 家族のルーティン管理 | [projects/family-routine/](projects/family-routine/) |
 | 顧客管理と請求書の作成 | [projects/customer-invoice/](projects/customer-invoice/) |
 | 福祉施設の予約・管理 | [projects/welfare-reservation/](projects/welfare-reservation/) |
 | 飲食店の在庫管理 | [projects/restaurant-inventory/](projects/restaurant-inventory/) |

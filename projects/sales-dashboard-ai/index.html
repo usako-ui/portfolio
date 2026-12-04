@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>売上の集計と AI 分析のダッシュボード｜作品目次｜Misako</title>
+    <meta name="description" content="売上の CSV を読み込むと、売上・粗利・リピート率とグラフを出し、AI が分析のコメントと次の打ち手の案を書く Web アプリです。" />
+    <link rel="icon" href="../../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../assets/style.css" />
+    <script src="../../assets/wrap.js" defer></script>
+  </head>
+  <body>
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-record" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-4M12 16V7M17 16v-7" /></symbol>
+    </svg>
+
+    <div class="frame-top" aria-hidden="true"></div>
+
+    <header class="page-head">
+      <div class="page-head-inner">
+        <p class="breadcrumb"><a href="../../">← 作品目次へ戻る</a></p>
+        <div class="work-meta">
+          <span class="cat-label cat-record"><svg class="ic"><use href="#i-record" /></svg>記録・集計</span><span class="kubun">アパレルECを想定した制作</span>
+        </div>
+        <h1>売上の集計と AI 分析のダッシュボード</h1>
+        <ul class="tags"><li>Webアプリ＋AI</li><li>Next.js</li><li>Supabase</li><li>Claude API</li><li>Gemini API</li></ul>
+      </div>
+    </header>
+
+    <main class="container detail">
+      <dl class="detail-summary">
+        <dt>困りごと</dt>
+        <dd>月次報告のたびに、売上の集計と報告の文章づくりに手間がかかる。</dd>
+        <dt>できること</dt>
+        <dd>売上の CSV を読み込むと、売上・粗利・リピート率とグラフを自動で出し、AI が分析のコメントと次の打ち手の案を書きます。</dd>
+        <dt>デモ</dt>
+        <dd><a href="https://sales-dashboard-lp.vercel.app/">デモを開く</a>（ご自身の Gemini の APIキー（AI を使うための鍵）を入れて、実際の AI の動きを試せるデモです。入れるのはダミーのデータだけにしてください。）</dd>
+      </dl>
+
+      <ul class="toc" aria-label="このページの目次">
+        <li><a href="#features">主な機能</a></li>
+        <li><a href="#screens">画面</a></li>
+        <li><a href="#flow">仕組みの流れ</a></li>
+        <li><a href="#ideas">工夫したこと</a></li>
+        <li><a href="#tech">使った技術</a></li>
+        <li><a href="#code">コード</a></li>
+      </ul>
+
+      <h2 id="features">主な機能</h2>
+      <table>
+        <thead><tr><th>機能</th><th>中身</th></tr></thead>
+        <tbody>
+          <tr><td>CSV の取り込み</td><td>ドラッグ＆ドロップで取り込みます。列の名前や日付の書き方の違いを吸収し、取り込めない行は理由つきの CSV で受け取れます。同じ月は、上書きするかを確かめてから取り込みます</td></tr>
+          <tr><td>ダッシュボード</td><td>売上・粗利・リピート率（前の月との比べつき）、月ごとの推移、カテゴリ別の売上、売れ筋の商品のトップ10を出します。月と期間（全期間・選んだ月）を切り替えられます</td></tr>
+          <tr><td>AI の分析コメント</td><td>月ごとに、まとめ・注目点・気になる点・来月の打ち手を作ります。数字は集計した値と自動で照らし合わせ、合わなければ警告を出します。「AI生成・要確認」の印を必ず表示します</td></tr>
+          <tr><td>アカウントの管理</td><td>管理者がメンバーを追加し、休職・退職・ロールの変更ができます。一時パスワードは1回だけ表示します。管理者の交代にも対応しています</td></tr>
+          <tr><td>お店ごとのデータの分離</td><td>同じお店のメンバーだけがデータを見られます。DB の行ごとの制限と、サーバー側の確認の二重で守ります</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="screens">画面</h2>
+      <figure>
+        <img src="images/ai-analysis.png" alt="ダッシュボードの画面。売上・粗利・リピート率、グラフ、売れ筋の商品、AI の分析コメントが並んでいる" loading="lazy" />
+        <figcaption>ダッシュボードと AI の分析コメント（テストのデータ）</figcaption>
+      </figure>
+      <figure>
+        <img src="images/csv-upload.png" alt="CSV の取り込みの画面。保存の前に、成功と読み飛ばした行の数と対象の月を確かめられる" loading="lazy" />
+        <figcaption>CSV の取り込み（テストのデータ）</figcaption>
+      </figure>
+
+      <h2 id="flow">仕組みの流れ</h2>
+      <pre>CSV を取り込む
+   └─ 検証して、明細を保存するだけ
+画面を表示する時と、AI の分析のたびに
+   ① 保存した明細から、同じ集計の関数で計算する
+   ② AI には、集計した数字だけを送る（顧客の ID や明細は送らない）
+   ③ 返ってきた文章を、型の検証と数字の照らし合わせにかける
+   ④ 確かめたあとの文章を保存して、画面に出す</pre>
+
+      <h2 id="ideas">工夫したこと</h2>
+      <h3>数字を静かに間違えない</h3>
+      <p>このアプリで一番避けたいのは、止まらずに静かに間違うこと（集計のズレや AI の読み違い）です。そのために、次の仕組みを入れています。</p>
+      <h3>集計は1か所だけで行う</h3>
+      <p>集計は1つの関数だけで行い、画面・AI・テストが同じ結果を使います。手計算で決めた正解の値をテストで確かめ、CI（自動で動くテスト）で毎回実行しています。</p>
+      <h3>取り込みの結果を必ず見せる</h3>
+      <p>「何行成功・何行スキップ」を必ず表示し、スキップした行は理由つきで受け取れます。</p>
+      <h3>AI の数字を照らし合わせて、人が確かめる</h3>
+      <p>コメントの中の金額や割合を、送った集計の値と自動で照らし合わせ、合わなければ警告を出します。AI のコメントは、操作する人が確認してから共有する運用にしています。AI に送るのは、集計した数字だけです。</p>
+
+      <h2 id="tech">使った技術</h2>
+      <table>
+        <thead><tr><th>分類</th><th>技術</th></tr></thead>
+        <tbody>
+          <tr><td>フロントエンド</td><td>Next.js 16（App Router）・TypeScript・Tailwind CSS 4・Recharts</td></tr>
+          <tr><td>CSV</td><td>PapaParse（読み取り）・Zod（行と AI の出力の検証）</td></tr>
+          <tr><td>DB・認証</td><td>Supabase（PostgreSQL・Auth・行レベルセキュリティ）</td></tr>
+          <tr><td>AI</td><td>Claude API（本番の想定）・Gemini API（検証）。環境変数で手動で切り替え</td></tr>
+          <tr><td>テスト</td><td>Vitest（単体・権限）・Playwright（画面の流れ・スマホ幅）</td></tr>
+          <tr><td>公開・自動化</td><td>Vercel・GitHub Actions</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="code">コード</h2>
+      <p><a href="https://github.com/usako-ui/apparel-sales-analytics-portfolio">コードを見る（GitHub）→</a></p>
+
+      <p class="back-link"><a href="../../">← 作品目次へ戻る</a></p>
+    </main>
+
+    <footer class="site-footer">
+      <p class="name">Misako</p>
+      <p class="role">AI Automation Engineer</p>
+      <p class="copyright">© 2026 Misako</p>
+    </footer>
+  </body>
+</html>

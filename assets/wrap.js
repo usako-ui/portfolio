@@ -11,6 +11,7 @@
     var frag = document.createDocumentFragment();
     var sentence = null;
     var clause = null;
+    var depth = 0; // かっこ（「」『』（））の中にいる深さ。中の「。」「、」では区切らない
 
     function put(node) {
       if (!sentence) {
@@ -35,6 +36,10 @@
         if (!text) return;
         if (!clause && !/\S/.test(text)) return; // まとまりの頭の空白・改行は捨てる
         put(document.createTextNode(text));
+        depth += (text.match(/[「『（(]/g) || []).length;
+        depth -= (text.match(/[」』）)]/g) || []).length;
+        if (depth < 0) depth = 0;
+        if (depth > 0) return;
         if (text === "、") {
           clause = null;
         } else if (/^[。！？]$/.test(text)) {
@@ -76,4 +81,23 @@
   main.querySelectorAll("td").forEach(function (td) {
     wrap(td, false);
   });
+
+  // 画面の画像：押すと元の大きさで開く。「画像を押すと大きく見られます」は「画面」の見出しの下に1回だけ
+  var images = main.querySelectorAll("figure img");
+  Array.prototype.slice.call(images).forEach(function (img) {
+    if (img.parentNode.tagName === "A") return;
+    var link = document.createElement("a");
+    link.href = img.getAttribute("src");
+    link.target = "_blank";
+    link.rel = "noopener";
+    img.parentNode.insertBefore(link, img);
+    link.appendChild(img);
+  });
+  var screens = document.getElementById("screens");
+  if (images.length && screens) {
+    var note = document.createElement("p");
+    note.className = "zoom-note";
+    note.textContent = "画像を押すと大きく見られます。";
+    screens.parentNode.insertBefore(note, screens.nextSibling);
+  }
 })();
