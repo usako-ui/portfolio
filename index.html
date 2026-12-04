@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>作品目次｜Misako</title>
+    <meta name="description" content="業務の困りごとを、AIと自動化の仕組みで解決した制作例の目次です。" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <!-- 線のアイコン（ここで1回だけ描き、use で使い回す） -->
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-reservation" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M8 3v4M16 3v4M3 10h18M9 15.5l2 2 4-4" /></symbol>
+      <symbol id="i-record" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-4M12 16V7M17 16v-7" /></symbol>
+      <symbol id="i-inquiry" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" /></symbol>
+      <symbol id="i-document" viewBox="0 0 24 24"><path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4M13 3l5 5M13 3v5h5" /><circle cx="16" cy="16" r="3" /><path d="M18.3 18.3 21 21" /></symbol>
+      <symbol id="i-notification" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4l2-2zM10 21h4" /></symbol>
+      <symbol id="i-all" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" /></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+      <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c3.5 4.5 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 2.5-6.5 6-11z" /></symbol>
+    </svg>
+
+    <div class="frame-top" aria-hidden="true"></div>
+
+    <header class="page-head">
+      <!-- 右上の葉の線画（ミントとサクラ） -->
+      <svg class="leaf-art" viewBox="0 0 220 150" aria-hidden="true">
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4">
+          <path d="M218 6C176 22 140 52 112 96" stroke="#5eead4" />
+          <path d="M184 22c-4-12 2-22 14-24 2 12-4 21-14 24z" stroke="#5eead4" />
+          <path d="M166 36c-14-2-22-12-20-24 13 0 21 10 20 24z" stroke="#5eead4" />
+          <path d="M160 46c4-13 15-18 26-14-4 12-14 17-26 14z" stroke="#f9a8d4" />
+          <path d="M140 64c-14 0-24-8-24-20 13-2 23 6 24 20z" stroke="#5eead4" />
+          <path d="M136 74c6-12 18-15 28-9-6 11-17 14-28 9z" stroke="#f9a8d4" />
+          <path d="M122 88c-12 4-24-1-27-12 12-4 23 1 27 12z" stroke="#f9a8d4" />
+          <path d="M206 40C186 54 176 70 172 92" stroke="#f9a8d4" />
+          <path d="M190 60c-10-6-12-16-6-24 9 5 11 15 6 24z" stroke="#5eead4" />
+          <path d="M180 80c2-12 11-18 21-16-2 11-11 17-21 16z" stroke="#5eead4" />
+        </g>
+      </svg>
+      <button type="button" class="cat-toggle" aria-controls="cat-nav" aria-expanded="false">
+        <svg class="ic"><use href="#i-menu" /></svg>カテゴリ
+      </button>
+      <div class="page-head-inner">
+        <p class="owner">Misako｜AI Automation Engineer</p>
+        <h1>作品目次</h1>
+        <p class="lead">
+          業務の困りごとを、AIと自動化の仕組みで解決した制作例です。各作品には「〇〇を想定した制作」「〇〇の依頼で制作」「自分の業務で使用中」などの区分を付けています。
+        </p>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="layout">
+        <nav id="cat-nav" class="cat-nav" aria-label="カテゴリで絞り込む">
+          <p class="cat-nav-title">カテゴリ</p>
+          <ul>
+            <li><button type="button" data-filter="all" aria-pressed="true"><span class="ic-box"><svg class="ic"><use href="#i-all" /></svg></span>すべて<span class="count">22</span></button></li>
+            <li><button type="button" data-filter="reservation" aria-pressed="false"><span class="ic-box cat-reservation"><svg class="ic"><use href="#i-reservation" /></svg></span>予約・顧客の管理<span class="count">4</span></button></li>
+            <li><button type="button" data-filter="record" aria-pressed="false"><span class="ic-box cat-record"><svg class="ic"><use href="#i-record" /></svg></span>記録・集計<span class="count">6</span></button></li>
+            <li><button type="button" data-filter="inquiry" aria-pressed="false"><span class="ic-box cat-inquiry"><svg class="ic"><use href="#i-inquiry" /></svg></span>問い合わせ対応・AIチャット<span class="count">3</span></button></li>
+            <li><button type="button" data-filter="document" aria-pressed="false"><span class="ic-box cat-document"><svg class="ic"><use href="#i-document" /></svg></span>文書の検索・整理・資料づくり<span class="count">7</span></button></li>
+            <li><button type="button" data-filter="notification" aria-pressed="false"><span class="ic-box cat-notification"><svg class="ic"><use href="#i-notification" /></svg></span>通知・連携<span class="count">2</span></button></li>
+          </ul>
+          <label class="demo-only"><input type="checkbox" id="demo-only" />デモありだけ<span class="count">7</span></label>
+        </nav>
+
+        <main>
+          <p class="note">目次の画像は、実際の画面をもとにした簡略図です。</p>
+
+          <!-- 予約・顧客の管理 -->
+          <section class="cat-section cat-reservation" data-cat="reservation">
+            <div class="cat-head"><span class="ic-box"><svg class="ic"><use href="#i-reservation" /></svg></span><h2>予約・顧客の管理</h2><span class="count">4件</span></div>
+            <table class="works-table">
+              <thead><tr><th class="c-thumb">絵</th><th class="c-title">作品</th><th><span class="th-problem"><svg class="ic ic-drop" aria-hidden="true"><use href="#i-drop" /></svg>こんな困りごとに</span></th><th class="c-kubun">区分</th><th class="c-links">見る</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/customer-invoice.svg" alt="顧客の登録の画面の簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">顧客管理と<wbr />請求書の作成</span></td>
+                  <td class="c-problem">請求書のたびに、宛名や住所を探して写している</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">自分の業務で<wbr />使用中</span></td>
+                  <td class="c-links"><a href="https://github.com/usako-ui/customer-management-invoice-system-portfolio">GitHub</a></td>
+                </tr>
+                <tr>
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/calendar-booking.svg" alt="予約の画面の簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">Googleカレンダーと<wbr />連動した<wbr />日程調整</span></td>
+                  <td class="c-problem">日程のやり取りと、カレンダーへの登録が手間</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">知人の日程調整を<wbr />想定した制作</span><br /><span class="in-use">知人が使用中</span></td>
+                  <td class="c-links"><a href="https://github.com/usako-ui/GAS-google-calendar-auto-reservation">GitHub</a></td>
+                </tr>
+                <tr>
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/welfare-reservation.svg" alt="予約の申込の画面の簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">福祉施設の<wbr />予約・管理</span></td>
+                  <td class="c-problem">電話と台帳の予約で、定員の確認や記録に手間がかかる</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">福祉施設を<wbr />想定した制作</span></td>
+                  <td class="c-links"><a href="projects/welfare-reservation/">詳しく見る</a></td>
+                </tr>
+                <tr>
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/cosme-monitor.svg" alt="応募管理のシートの簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">コスメモニターの<wbr />会員・応募の管理</span></td>
+                  <td class="c-problem">会員・案件・応募の表がばらばらで、審査の順番を決めにくい</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">化粧品モニター募集を<wbr />想定した制作</span></td>
+                  <td class="c-links"><a href="projects/cosme-monitor/">詳しく見る</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- 記録・集計 -->
+          <section class="cat-section cat-record" data-cat="record">
+            <div class="cat-head"><span class="ic-box"><svg class="ic"><use href="#i-record" /></svg></span><h2>記録・集計</h2><span class="count">6件</span></div>
+            <table class="works-table">
+              <thead><tr><th class="c-thumb">絵</th><th class="c-title">作品</th><th><span class="th-problem"><svg class="ic ic-drop" aria-hidden="true"><use href="#i-drop" /></svg>こんな困りごとに</span></th><th class="c-kubun">区分</th><th class="c-links">見る</th></tr></thead>
+              <tbody>
+                <tr data-demo="1">
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/sales-dashboard-ai.svg" alt="売上のダッシュボードの簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">売上の集計と AI 分析のダッシュボード</span><span class="demo-mark">デモあり</span></td>
+                  <td class="c-problem">月次の売上の集計と、報告の文章づくりに時間がかかる</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">アパレルECを<wbr />想定した制作</span></td>
+                  <td class="c-links"><a href="https://sales-dashboard-lp.vercel.app/">デモ</a><a href="https://github.com/usako-ui/apparel-sales-analytics-portfolio">GitHub</a></td>
+                </tr>
+                <tr>
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/nail-salon-report.svg" alt="スプレッドシートの実績表の簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">ネイルサロンの<wbr />実績・在庫の集計</span></td>
+                  <td class="c-problem">実績の集計が手作業で、在庫の数もすぐ分からない</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">ネイルサロンを<wbr />想定した制作</span></td>
+                  <td class="c-links"><a href="projects/nail-salon-report/">詳しく見る</a></td>
+                </tr>
+                <tr>
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/restaurant-inventory.svg" alt="在庫管理のダッシュボードの簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">飲食店の在庫管理</span></td>
+                  <td class="c-problem">何をどれだけ発注すればよいか、つかみにくい</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">小規模飲食店を<wbr />想定した制作</span></td>
+                  <td class="c-links"><a href="https://github.com/usako-ui/inventory-management-portfolio">GitHub</a></td>
+                </tr>
+                <tr>
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/freelance-sales.svg" alt="売上管理のダッシュボードの簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">売上の集計と<wbr />未入金のお知らせ</span></td>
+                  <td class="c-problem">未入金の案件に気づくのが遅れる</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">フリーランスを<wbr />想定した制作</span></td>
+                  <td class="c-links"><a href="projects/freelance-sales/">詳しく見る</a></td>
+                </tr>
+                <tr data-demo="1">
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/family-routine.svg" alt="今日のルーティンの画面の簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">家族のルーティン管理</span><span class="demo-mark">デモあり</span></td>
+                  <td class="c-problem">やることを毎日、子どもに声をかけて確かめている</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">子育て中の家庭を<wbr />想定した制作</span></td>
+                  <td class="c-links"><a href="https://family-routine-app-demo.vercel.app/">デモ</a><a href="https://github.com/usako-ui/family-routine-app-demo">GitHub</a></td>
+                </tr>
+                <tr>
+                  <td class="c-thumb"><span class="thumb thumb-icon"><svg class="ic"><use href="#i-record" /></svg></span></td>
+                  <td class="c-title"><span class="work-name">STUDY LOG</span></td>
+                  <td class="c-problem">勉強時間の積み上がりが見えにくい</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">家族の依頼で<wbr />制作</span><br /><span class="in-use">家族が使用中</span></td>
+                  <td class="c-links"><a href="projects/study-log/">詳しく見る</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- 問い合わせ対応・AIチャット -->
+          <section class="cat-section cat-inquiry" data-cat="inquiry">
+            <div class="cat-head"><span class="ic-box"><svg class="ic"><use href="#i-inquiry" /></svg></span><h2>問い合わせ対応・AIチャット</h2><span class="count">3件</span></div>
+            <table class="works-table">
+              <thead><tr><th class="c-thumb">絵</th><th class="c-title">作品</th><th><span class="th-problem"><svg class="ic ic-drop" aria-hidden="true"><use href="#i-drop" /></svg>こんな困りごとに</span></th><th class="c-kubun">区分</th><th class="c-links">見る</th></tr></thead>
+              <tbody>
+                <tr data-demo="1">
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/salon-line-ai.svg" alt="管理画面のホームの簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">美容室の LINE 自動応答と管理画面</span><span class="demo-mark">デモあり</span></td>
+                  <td class="c-problem">同じ問い合わせへの LINE の返事に追われる</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">美容室を<wbr />想定した制作</span></td>
+                  <td class="c-links"><a href="https://salon-line-bot-iota.vercel.app/">デモ</a><a href="projects/salon-line-ai/">詳しく見る</a></td>
+                </tr>
+                <tr data-demo="1">
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/ec-support-chatbot.svg" alt="お店のページとチャットの簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">問い合わせ対応の<wbr />チャットボット</span><span class="demo-mark">デモあり</span></td>
+                  <td class="c-problem">よくある問い合わせの返事に追われる</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">ECを<wbr />想定した制作</span></td>
+                  <td class="c-links"><a href="https://cs-chatbot-portfolio.vercel.app/">デモ</a><a href="https://github.com/usako-ui/CS-chatbot-portfolio">GitHub</a></td>
+                </tr>
+                <tr data-demo="1">
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/inquiry-hub-ai.svg" alt="紹介ページの最初の画面の簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">問い合わせの集約と AI の分類・<wbr />クレームの通知</span><span class="demo-mark">デモあり</span></td>
+                  <td class="c-problem">LINE とメールの問い合わせを見落とす</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">不動産管理会社を<wbr />想定した制作</span></td>
+                  <td class="c-links"><a href="https://multichannel-notification-ai-dev.vercel.app/">デモ</a><a href="https://github.com/usako-ui/multichannel-notification-ai-portfolio">GitHub</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- 文書の検索・整理・資料づくり -->
+          <section class="cat-section cat-document" data-cat="document">
+            <div class="cat-head"><span class="ic-box"><svg class="ic"><use href="#i-document" /></svg></span><h2>文書の検索・整理・資料づくり</h2><span class="count">7件</span></div>
+            <table class="works-table">
+              <thead><tr><th class="c-thumb">絵</th><th class="c-title">作品</th><th><span class="th-problem"><svg class="ic ic-drop" aria-hidden="true"><use href="#i-drop" /></svg>こんな困りごとに</span></th><th class="c-kubun">区分</th><th class="c-links">見る</th></tr></thead>
+              <tbody>
+                <tr data-demo="1">
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/internal-pdf-search.svg" alt="チャットの画面の簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">社内の PDF をチャットで探せる AI</span><span class="demo-mark">デモあり</span></td>
+                  <td class="c-problem">社内の規程や手順書が、すぐに見つからない</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">約50人の会社を<wbr />想定した制作</span></td>
+                  <td class="c-links"><a href="https://rag-internal-document-search-portfo.vercel.app/">デモ</a><a href="https://github.com/usako-ui/rag-internal-document-search-portfolio">GitHub</a></td>
+                </tr>
+                <tr data-demo="1">
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/knowledge-search-slack.svg" alt="検索の画面の簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">社内文書の検索 AI と Slack ボット</span><span class="demo-mark">デモあり</span></td>
+                  <td class="c-problem">必要な社内資料を探すのに手間がかかる</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">コンサル会社を<wbr />想定した制作</span></td>
+                  <td class="c-links"><a href="https://consulting-rag-knowledge-lp.vercel.app/">デモ</a><a href="https://github.com/usako-ui/consulting-rag-knowledge-system-portfolio">GitHub</a></td>
+                </tr>
+                <tr>
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/blog-ai-draft.svg" alt="記事づくりのダッシュボードの簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">AI でブログ記事を作り WordPress に下書き保存するツール</span></td>
+                  <td class="c-problem">記事づくりに時間がかかり、更新が続かない</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">法人向けの集客担当を<wbr />想定した制作</span></td>
+                  <td class="c-links"><a href="https://github.com/usako-ui/Blog-AI-Generator">GitHub</a></td>
+                </tr>
+                <tr>
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/vocab-test-excel.svg" alt="単語テストのシートの簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">英単語テストの<wbr />自動作成</span></td>
+                  <td class="c-problem">単語テストを、毎回手で作っている</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">学習塾を<wbr />想定した制作</span></td>
+                  <td class="c-links"><a href="projects/vocab-test-excel/">詳しく見る</a></td>
+                </tr>
+                <tr>
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/line-study-log.svg" alt="LINE のトーク画面の簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">LINE の学習記録サポート</span></td>
+                  <td class="c-problem">勉強の内容を整理できず、あとで探せない</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">身近な人の学習を<wbr />想定した制作</span></td>
+                  <td class="c-links"><a href="https://github.com/usako-ui/GAS-study-support-bot">GitHub</a></td>
+                </tr>
+                <tr>
+                  <td class="c-thumb"><span class="thumb thumb-icon"><svg class="ic"><use href="#i-document" /></svg></span></td>
+                  <td class="c-title"><span class="work-name">おたよりBOX</span></td>
+                  <td class="c-problem">増えたおたよりが、必要な時に見つからない</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">友人の依頼で<wbr />制作</span><br /><span class="in-use">友人が使用中</span></td>
+                  <td class="c-links"><a href="projects/otayori/">詳しく見る</a></td>
+                </tr>
+                <tr>
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/ai-workflow.svg" alt="相談の登録の画面の簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">AI 業務整理アシスタント</span></td>
+                  <td class="c-problem">相談の整理から日報まで道具がばらばらで、流れが途切れる</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">自分の業務で<wbr />使用中</span></td>
+                  <td class="c-links"><a href="https://github.com/usako-ui/ai-workflow-assistant">GitHub</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- 通知・連携 -->
+          <section class="cat-section cat-notification" data-cat="notification">
+            <div class="cat-head"><span class="ic-box"><svg class="ic"><use href="#i-notification" /></svg></span><h2>通知・連携</h2><span class="count">2件</span></div>
+            <table class="works-table">
+              <thead><tr><th class="c-thumb">絵</th><th class="c-title">作品</th><th><span class="th-problem"><svg class="ic ic-drop" aria-hidden="true"><use href="#i-drop" /></svg>こんな困りごとに</span></th><th class="c-kubun">区分</th><th class="c-links">見る</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/shift-slack-notify.svg" alt="Slack のチャンネルの簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">出勤者の Slack 通知</span></td>
+                  <td class="c-problem">今日の出勤者を毎朝確かめて伝えるのが手間</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">シフト制の職場を<wbr />想定した制作</span></td>
+                  <td class="c-links"><a href="projects/shift-slack-notify/">詳しく見る</a></td>
+                </tr>
+                <tr>
+                  <td class="c-thumb"><span class="thumb"><img src="assets/thumbs/line-receipt.svg" alt="LINE のトーク画面の簡略図" /></span></td>
+                  <td class="c-title"><span class="work-name">LINE の領収書の自動発行</span></td>
+                  <td class="c-problem">頼まれるたびに、領収書を作って送るのが手間</td>
+                  <td class="c-kubun"><span class="kubun phrase-wrap">個人店・教室を<wbr />想定した制作</span></td>
+                  <td class="c-links"><a href="projects/line-receipt/">詳しく見る</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <p class="name">Misako</p>
+      <p class="role">AI Automation Engineer</p>
+      <p class="copyright">© 2026 Misako</p>
+    </footer>
+
+    <script>
+      // カテゴリとデモありの絞り込み（JavaScript が動かない時は、すべての作品が表示される）
+      (function () {
+        var buttons = document.querySelectorAll('.cat-nav button[data-filter]');
+        var sections = document.querySelectorAll('.cat-section');
+        var demoOnly = document.getElementById('demo-only');
+        var nav = document.getElementById('cat-nav');
+        var toggle = document.querySelector('.cat-toggle');
+        var current = 'all';
+
+        function apply() {
+          sections.forEach(function (section) {
+            var rows = section.querySelectorAll('tbody tr');
+            var visible = 0;
+            rows.forEach(function (row) {
+              var show = !demoOnly.checked || row.getAttribute('data-demo') === '1';
+              row.hidden = !show;
+              if (show) visible += 1;
+            });
+            var inCategory = current === 'all' || section.getAttribute('data-cat') === current;
+            section.hidden = !inCategory || visible === 0;
+          });
+        }
+
+        function closeMenu() {
+          nav.classList.remove('is-open');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+
+        buttons.forEach(function (button) {
+          button.addEventListener('click', function () {
+            current = button.getAttribute('data-filter');
+            buttons.forEach(function (b) {
+              b.setAttribute('aria-pressed', String(b === button));
+            });
+            apply();
+            closeMenu();
+          });
+        });
+        demoOnly.addEventListener('change', apply);
+
+        // スマホの「カテゴリ」メニュー
+        toggle.addEventListener('click', function () {
+          var open = nav.classList.toggle('is-open');
+          toggle.setAttribute('aria-expanded', String(open));
+        });
+      })();
+    </script>
+  </body>
+</html>

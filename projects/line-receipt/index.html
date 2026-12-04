@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LINE の領収書の自動発行｜作品目次｜Misako</title>
+    <meta name="description" content="LINE で受けた内容から PDF の領収書を作り、そのリンクを LINE で返す GAS の仕組みです。" />
+    <link rel="icon" href="../../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../assets/style.css" />
+  </head>
+  <body>
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-notification" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4l2-2zM10 21h4" /></symbol>
+    </svg>
+
+    <div class="frame-top" aria-hidden="true"></div>
+
+    <header class="page-head">
+      <div class="page-head-inner">
+        <p class="breadcrumb"><a href="../../">← 作品目次へ戻る</a></p>
+        <div class="work-meta">
+          <span class="cat-label cat-notification"><svg class="ic"><use href="#i-notification" /></svg>通知・連携</span><span class="kubun">個人店・教室を想定した制作</span>
+        </div>
+        <h1>LINE の領収書の自動発行</h1>
+        <ul class="tags"><li>Googleで完結</li><li>GAS</li><li>スプレッドシート</li><li>LINE</li></ul>
+      </div>
+    </header>
+
+    <main class="container detail">
+      <dl class="detail-summary">
+        <dt>困りごと</dt>
+        <dd>領収書を頼まれるたびに、あとで PC を開いて作って送るのが手間になる。</dd>
+        <dt>できること</dt>
+        <dd>LINE で受けた内容を発行予定の表と照らし合わせ、PDF の領収書を作り、そのリンクを LINE で返します。同じ領収書を2回出さない仕組みです。</dd>
+      </dl>
+
+      <ul class="toc" aria-label="このページの目次">
+        <li><a href="#features">主な機能</a></li>
+        <li><a href="#screens">画面</a></li>
+        <li><a href="#flow">仕組みの流れ</a></li>
+        <li><a href="#tech">使った技術</a></li>
+        <li><a href="#next">今後の拡張</a></li>
+      </ul>
+
+      <h2 id="features">主な機能</h2>
+      <table>
+        <thead><tr><th>機能</th><th>中身</th></tr></thead>
+        <tbody>
+          <tr><td>LINE での受付</td><td>「領収書」という言葉が入ったメッセージに、入力の形の案内を返します</td></tr>
+          <tr><td>4つの項目の読み取り</td><td>日付・金額・お名前・但し書きを読み取ります。全角と半角のまじりや、余分な空白を整えます</td></tr>
+          <tr><td>発行予定の表との照らし合わせ</td><td>発行予定の表と照らし合わせ、発行済みのものは「すでに発行済み」と返して、2回出さないようにします</td></tr>
+          <tr><td>PDF の作成</td><td>ひな形から PDF の領収書を作り、Google ドライブに保存して、そのリンクを LINE で返します</td></tr>
+          <tr><td>発行の記録</td><td>発行の履歴をスプレッドシートに記録し、領収書の番号を振ります</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="screens">画面</h2>
+      <figure>
+        <img src="images/flow.png" alt="LINE での依頼から PDF の返信までの流れの図" loading="lazy" />
+        <figcaption>処理の流れ</figcaption>
+      </figure>
+      <figure>
+        <img src="images/line-chat.png" alt="LINE のトーク画面。案内と、PDF のリンクの返信が並んでいる" loading="lazy" />
+        <figcaption>LINE のトーク画面（テストのデータ）</figcaption>
+      </figure>
+      <figure>
+        <img src="images/receipt-pdf.png" alt="作られた PDF の領収書" loading="lazy" />
+        <figcaption>作られた PDF の領収書（テストのデータ）</figcaption>
+      </figure>
+
+      <h2 id="flow">仕組みの流れ</h2>
+      <pre>1. お客様：LINE で「領収書」と送る
+   ▼
+2. GAS：入力の形の案内を返す
+   ▼
+3. お客様：日付・金額・お名前・但し書きを送る
+   ▼
+4. GAS：内容を整える → 発行予定の表と照らし合わせる
+   ├─ 発行済みなら → その旨を返す
+   └─ 発行できるなら → PDF を作ってドライブに保存
+                         → 履歴を記録 → リンクを LINE で返す</pre>
+
+      <h2 id="tech">使った技術</h2>
+      <table>
+        <thead><tr><th>分類</th><th>技術</th></tr></thead>
+        <tbody>
+          <tr><td>自動化</td><td>Google Apps Script</td></tr>
+          <tr><td>LINE</td><td>LINE Messaging API</td></tr>
+          <tr><td>保存と記録</td><td>Google ドライブ・スプレッドシート</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="next">今後の拡張</h2>
+      <ul>
+        <li>思いがけない入力の時に、入れ方を案内する</li>
+        <li>スプレッドシートからワンクリックで送り直す</li>
+      </ul>
+
+      <p class="back-link"><a href="../../">← 作品目次へ戻る</a></p>
+    </main>
+
+    <footer class="site-footer">
+      <p class="name">Misako</p>
+      <p class="role">AI Automation Engineer</p>
+      <p class="copyright">© 2026 Misako</p>
+    </footer>
+  </body>
+</html>

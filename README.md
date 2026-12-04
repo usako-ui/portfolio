@@ -1,0 +1,37 @@
+# 作品目次
+
+業務の困りごとを、AIと自動化の仕組みで解決した制作例の目次です。
+
+**目次のページ**：https://usako-ui.github.io/portfolio/
+
+## このリポジトリについて
+
+- 22件の制作例を、5つのカテゴリ（予約・顧客の管理／記録・集計／問い合わせ対応・AIチャット／文書の検索・整理・資料づくり／通知・連携）に分けて並べています
+- 各作品には「〇〇を想定した制作」「〇〇の依頼で制作」「自分の業務で使用中」などの区分を付けています
+- 公開リポジトリがある作品は、そのリポジトリへ案内します。ない作品は、このリポジトリの詳細ページ（`projects/〈作品〉/`）で、画面の画像と仕組みを紹介しています
+- 目次の画像は、実際の画面をもとにした簡略図です。本物の画面は各詳細ページに載せています
+
+## フォルダ
+
+| 場所 | 中身 |
+|---|---|
+| `index.html` | 目次のページ |
+| `assets/` | 共通の見た目（style.css）と、目次の簡略図（thumbs/） |
+| `projects/〈作品〉/` | 詳細ページ（index.html）と画面の画像（images/） |
+
+## 詳細ページ
+
+| 作品 | ページ |
+|---|---|
+| 美容室の LINE 自動応答と管理画面 | [projects/salon-line-ai/](projects/salon-line-ai/) |
+| 福祉施設の予約・管理 | [projects/welfare-reservation/](projects/welfare-reservation/) |
+| ネイルサロンの実績・在庫の集計 | [projects/nail-salon-report/](projects/nail-salon-report/) |
+| 英単語テストの自動作成 | [projects/vocab-test-excel/](projects/vocab-test-excel/) |
+| 売上の集計と未入金のお知らせ | [projects/freelance-sales/](projects/freelance-sales/) |
+| コスメモニターの会員・応募の管理 | [projects/cosme-monitor/](projects/cosme-monitor/) |
+| 出勤者の Slack 通知 | [projects/shift-slack-notify/](projects/shift-slack-notify/) |
+| LINE の領収書の自動発行 | [projects/line-receipt/](projects/line-receipt/) |
+| おたよりBOX | [projects/otayori/](projects/otayori/) |
+| STUDY LOG | [projects/study-log/](projects/study-log/) |
+
+画面の画像の名前・金額などは、テストのデータです。

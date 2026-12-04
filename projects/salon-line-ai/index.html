@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>美容室の LINE 自動応答と管理画面｜作品目次｜Misako</title>
+    <meta name="description" content="美容室によく届く LINE の問い合わせに AI が答え、難しい質問だけをオーナーに知らせる仕組みです。" />
+    <link rel="icon" href="../../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../assets/style.css" />
+  </head>
+  <body>
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-inquiry" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" /></symbol>
+    </svg>
+
+    <div class="frame-top" aria-hidden="true"></div>
+
+    <header class="page-head">
+      <div class="page-head-inner">
+        <p class="breadcrumb"><a href="../../">← 作品目次へ戻る</a></p>
+        <div class="work-meta">
+          <span class="cat-label cat-inquiry"><svg class="ic"><use href="#i-inquiry" /></svg>問い合わせ対応・AIチャット</span><span class="kubun">美容室を想定した制作</span>
+        </div>
+        <h1>美容室の LINE 自動応答と管理画面</h1>
+        <ul class="tags"><li>Webアプリ＋AI</li><li>Next.js</li><li>Supabase</li><li>Claude API</li><li>LINE</li></ul>
+      </div>
+    </header>
+
+    <main class="container detail">
+      <dl class="detail-summary">
+        <dt>困りごと</dt>
+        <dd>営業時間や料金など、同じ内容の問い合わせが LINE で何度も届き、施術の合間の返事が負担になる。</dd>
+        <dt>できること</dt>
+        <dd>よくある質問とメニューをもとに、AI が LINE に自動で答えます。判断が難しい質問だけをオーナーの LINE に知らせ、管理画面から直接返信できます。</dd>
+        <dt>デモ</dt>
+        <dd><a href="https://salon-line-bot-iota.vercel.app/">デモを開く</a>（ログインなしで、管理画面の動きを試せます）</dd>
+      </dl>
+
+      <ul class="toc" aria-label="このページの目次">
+        <li><a href="#features">主な機能</a></li>
+        <li><a href="#screens">画面</a></li>
+        <li><a href="#flow">仕組みの流れ</a></li>
+        <li><a href="#ideas">工夫したこと</a></li>
+        <li><a href="#tech">使った技術</a></li>
+        <li><a href="#next">今後の拡張</a></li>
+      </ul>
+
+      <h2 id="features">主な機能</h2>
+      <table>
+        <thead><tr><th>機能</th><th>中身</th></tr></thead>
+        <tbody>
+          <tr><td>AI の自動応答</td><td>よくある質問とメニューをもとに、AI が LINE で答えます</td></tr>
+          <tr><td>よくある質問の管理</td><td>質問・回答・カテゴリを管理画面で足したり直したりでき、変えた内容はすぐ答えに反映されます</td></tr>
+          <tr><td>メニュー・料金の管理</td><td>料金はメニューの表の1か所で管理し、よくある質問と食い違わないようにしています</td></tr>
+          <tr><td>会話の記録</td><td>すべての会話を残し、AI の答えの確かさを3段階の印で表示します</td></tr>
+          <tr><td>オーナーへのお知らせ</td><td>AI の確かさが低い質問は、オーナーの LINE に自動で知らせます</td></tr>
+          <tr><td>オーナーの個別返信</td><td>会話の記録の画面から直接 LINE で返信でき、同じ質問に2回返信しないようにしています</td></tr>
+          <tr><td>お知らせの一斉配信</td><td>友だち全員に LINE でお知らせを送れます（送る前に確認の画面が出ます）</td></tr>
+          <tr><td>デモの画面</td><td>ログインなしで、管理画面の動きを試せます</td></tr>
+          <tr><td>管理画面のログイン</td><td>Google のアカウントでログインし、決めた人だけが入れます</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="screens">画面</h2>
+      <figure>
+        <img src="images/dashboard.png" alt="管理画面のホーム。未返信の数や最近の未回答の質問が並んでいる" loading="lazy" />
+        <figcaption>管理画面のホーム（未返信の数・よく使う機能・最近の未回答の質問）</figcaption>
+      </figure>
+      <figure>
+        <img src="images/line-chat.png" alt="LINE のトーク画面。お客様の質問に AI が答えている" loading="lazy" />
+        <figcaption>LINE での自動応答</figcaption>
+      </figure>
+      <figure>
+        <img src="images/escalation.png" alt="オーナーの LINE に、答えにくい質問が知らされている画面" loading="lazy" />
+        <figcaption>オーナーへのお知らせ</figcaption>
+      </figure>
+      <figure>
+        <img src="images/conversations.png" alt="会話の記録の一覧の画面" loading="lazy" />
+        <figcaption>会話の記録</figcaption>
+      </figure>
+
+      <h2 id="flow">仕組みの流れ</h2>
+      <pre>お客様（LINE）
+   │  質問を送る
+   ▼
+LINE → Webアプリ（Next.js）
+   ├─ よくある質問・メニューをデータベースから読む
+   ├─ AI（Claude API）が答えと確かさを返す
+   ├─ LINE ですぐ返信
+   └─ 確かさが低い時 → オーナーの LINE に知らせる
+
+オーナー（ブラウザ）
+   └─ 管理画面（Google でログイン）
+        ├─ よくある質問・メニューを直す
+        └─ 個別返信・一斉配信</pre>
+
+      <h2 id="ideas">工夫したこと</h2>
+      <h3>AI と人を組み合わせた運用</h3>
+      <p>AI だけに任せず、答えにくい質問はオーナーに知らせるようにしました。お店の運用に合わせやすい仕組みです。</p>
+      <h3>コードを直さずに情報を変えられる</h3>
+      <p>よくある質問・メニュー・料金は管理画面から直せます。料金はメニューの表の1か所で管理するので、AI の答えと食い違いにくくしています。</p>
+      <h3>スマートフォンで使いやすい画面</h3>
+      <p>スマートフォンで操作することを先に考えて、画面を作りました。</p>
+      <h3>答えるまでの時間への配慮</h3>
+      <p>よくある質問の情報を一時的に保存しておき、AI が答えるまでの時間を短くしています。</p>
+
+      <h2 id="tech">使った技術</h2>
+      <table>
+        <thead><tr><th>分類</th><th>技術</th></tr></thead>
+        <tbody>
+          <tr><td>画面とサーバー</td><td>Next.js（App Router）・React・TypeScript・Tailwind CSS</td></tr>
+          <tr><td>データベース</td><td>Supabase（PostgreSQL・行ごとのアクセス制限）</td></tr>
+          <tr><td>ログイン</td><td>Supabase Auth（Google）</td></tr>
+          <tr><td>AI</td><td>Claude API</td></tr>
+          <tr><td>LINE</td><td>LINE Messaging API</td></tr>
+          <tr><td>公開</td><td>Vercel</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="next">今後の拡張</h2>
+      <ul>
+        <li>LINE からの予約の受付</li>
+        <li>空き状況の自動の回答</li>
+        <li>予約の管理</li>
+      </ul>
+
+      <p class="back-link"><a href="../../">← 作品目次へ戻る</a></p>
+    </main>
+
+    <footer class="site-footer">
+      <p class="name">Misako</p>
+      <p class="role">AI Automation Engineer</p>
+      <p class="copyright">© 2026 Misako</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+  <!-- もと：予約の申込の画面（戻る矢印の見出し・日付と時間帯の欄・チェックの2行・備考の欄・濃いミントの申込のボタン） -->
+  <rect width="160" height="100" fill="#f8fafc"/>
+  <rect width="160" height="10" fill="#fff"/>
+  <path d="M0 10h160" stroke="#e2e8f0" stroke-width=".6"/>
+  <path d="M48 5h5M48 5l2-2M48 5l2 2" fill="none" stroke="#0f766e" stroke-width=".7"/>
+  <rect x="57" y="4" width="16" height="2.2" rx="1.1" fill="#1f2a44"/>
+  <rect x="46" y="14" width="68" height="84" rx="4" fill="#fff" stroke="#e2e8f0" stroke-width=".6"/>
+  <rect x="51" y="18" width="14" height="1.8" rx=".9" fill="#1f2a44"/>
+  <rect x="51" y="21.5" width="50" height="1.2" rx=".6" fill="#94a3b8"/>
+  <rect x="51" y="25" width="58" height="7" rx="2.5" fill="#fff" stroke="#cbd5e1" stroke-width=".5"/>
+  <rect x="51" y="36" width="14" height="1.8" rx=".9" fill="#1f2a44"/>
+  <rect x="51" y="40" width="58" height="7" rx="2.5" fill="#fff" stroke="#cbd5e1" stroke-width=".5"/>
+  <rect x="51" y="51" width="12" height="1.8" rx=".9" fill="#1f2a44"/>
+  <rect x="51" y="55" width="58" height="6" rx="2" fill="#f8fafc"/>
+  <rect x="51" y="63" width="58" height="6" rx="2" fill="#f8fafc"/>
+  <g fill="#1f2a44"><rect x="53.5" y="56.5" width="3" height="3" rx=".6"/><rect x="53.5" y="64.5" width="3" height="3" rx=".6"/></g>
+  <g fill="#94a3b8"><rect x="59" y="57.4" width="16" height="1.4" rx=".7"/><rect x="59" y="65.4" width="14" height="1.4" rx=".7"/></g>
+  <rect x="51" y="73" width="14" height="1.8" rx=".9" fill="#1f2a44"/>
+  <rect x="51" y="77" width="58" height="10" rx="2.5" fill="#fff" stroke="#cbd5e1" stroke-width=".5"/>
+  <rect x="51" y="90" width="58" height="6" rx="2" fill="#0f766e"/>
+</svg>

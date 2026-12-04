@@ -1,0 +1,768 @@
+/* 作品目次の共通の見た目（トップと詳細ページで同じ CSS を使う）
+   色・字の形・上下の線はプロフィールサイトにそろえる。
+   強い色はネイビーとミントだけ。カテゴリの色は、アイコンの枠の淡い色と見出しにだけ使う */
+:root {
+  --frame-navy: #1f2a44;
+  --frame-sakura: #f9a8d4;
+  --navy: #1f2a44;
+  --text: #1e293b; /* slate-800 */
+  --text-sub: #475569; /* slate-600 */
+  --line: #e2e8f0; /* slate-200 */
+  --line-strong: #cbd5e1; /* slate-300 */
+  --sakura-50: #fff5f7;
+  --sakura-200: #ffc0d3;
+  --mint-50: #f0fdf9;
+  --mint-100: #ccfbef;
+  --mint-700: #0f766e;
+  /* カテゴリの淡い色（サイトの Portfolio ページと同じ系統） */
+  --cat-reservation-bg: #ccfbef; /* mint-100 */
+  --cat-reservation-line: #5eead4; /* mint-300 */
+  --cat-record-bg: #e0f2fe; /* sky-100 */
+  --cat-record-line: #7dd3fc; /* sky-300 */
+  --cat-inquiry-bg: #e0e7ff; /* indigo-100 */
+  --cat-inquiry-line: #a5b4fc; /* indigo-300 */
+  --cat-document-bg: #fef9c3; /* yellow-100 */
+  --cat-document-line: #fde047; /* yellow-300 */
+  --cat-notification-bg: #fce7f3; /* pink-100 */
+  --cat-notification-line: #f9a8d4; /* pink-300 */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--text);
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Roboto",
+    "Helvetica Neue",
+    "Hiragino Sans",
+    "Noto Sans JP",
+    "Yu Gothic",
+    sans-serif;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.3;
+  color: var(--navy);
+}
+
+a {
+  color: var(--mint-700);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.sprite {
+  display: none;
+}
+
+.ic {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* ページのいちばん上の線（ネイビー5px → サクラ2px） */
+.frame-top {
+  height: 7px;
+  background: linear-gradient(
+    to bottom,
+    var(--frame-navy) 0,
+    var(--frame-navy) 5px,
+    var(--frame-sakura) 5px,
+    var(--frame-sakura) 100%
+  );
+}
+
+.container {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ===== 見出し（淡いサクラの背景＋右上に葉の線画。周りはゆったり） ===== */
+.page-head {
+  position: relative;
+  overflow: hidden;
+  background: var(--sakura-50);
+  border-bottom: 1px solid var(--sakura-200);
+}
+
+.page-head-inner {
+  position: relative;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 56px 16px 48px;
+}
+
+.page-head .owner {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-sub);
+}
+
+.page-head h1 {
+  margin: 8px 0 12px;
+  font-size: 1.875rem;
+  letter-spacing: 0.04em;
+}
+
+.page-head .lead {
+  max-width: 40rem;
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--text-sub);
+}
+
+.leaf-art {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 220px;
+  height: auto;
+  pointer-events: none;
+}
+
+.breadcrumb {
+  margin: 0 0 12px;
+  font-size: 0.875rem;
+}
+
+/* スマホの「カテゴリ」ボタン（右上） */
+.cat-toggle {
+  display: none;
+}
+
+/* ===== トップ：左のサイドバー＋一覧 ===== */
+.layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 40px;
+  padding-top: 40px;
+}
+
+.cat-nav {
+  position: sticky;
+  top: 16px;
+  align-self: start;
+}
+
+.cat-nav-title {
+  margin: 0 0 8px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-sub);
+}
+
+.cat-nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cat-nav button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cat-nav button:hover {
+  background: #f8fafc;
+}
+
+.cat-nav button[aria-pressed="true"] {
+  background: var(--mint-50);
+  color: var(--mint-700);
+  font-weight: 600;
+}
+
+.cat-nav .count {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: var(--text-sub);
+}
+
+.cat-nav .ic-box {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+}
+
+.cat-nav .ic-box .ic {
+  width: 16px;
+  height: 16px;
+}
+
+.demo-only {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  margin-top: 12px;
+  padding: 6px 10px;
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.demo-only input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--mint-700);
+}
+
+.note {
+  margin: 0 0 8px;
+  font-size: 0.8125rem;
+  color: var(--text-sub);
+}
+
+/* カテゴリの見出し（見出しの周りはゆったり） */
+.cat-section {
+  margin-bottom: 48px;
+}
+
+.cat-section[hidden] {
+  display: none;
+}
+
+.cat-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--cat-line, var(--line));
+}
+
+.cat-head h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.cat-head .count {
+  margin-left: auto;
+  font-size: 0.8125rem;
+  color: var(--text-sub);
+}
+
+/* アイコンの枠（カテゴリの淡い色） */
+.ic-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--cat-line, var(--line));
+  background: var(--cat-bg, #f8fafc);
+  color: var(--navy);
+}
+
+.cat-reservation {
+  --cat-bg: var(--cat-reservation-bg);
+  --cat-line: var(--cat-reservation-line);
+}
+.cat-record {
+  --cat-bg: var(--cat-record-bg);
+  --cat-line: var(--cat-record-line);
+}
+.cat-inquiry {
+  --cat-bg: var(--cat-inquiry-bg);
+  --cat-line: var(--cat-inquiry-line);
+}
+.cat-document {
+  --cat-bg: var(--cat-document-bg);
+  --cat-line: var(--cat-document-line);
+}
+.cat-notification {
+  --cat-bg: var(--cat-notification-bg);
+  --cat-line: var(--cat-notification-line);
+}
+
+/* ===== 一覧表（行は詰める） ===== */
+/* 表の中は狭いので、文の途中でも自然に折り返す（文節の区切りの指定を外す） */
+.works-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  word-break: normal;
+  line-break: strict;
+}
+
+.works-table th {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line-strong);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-sub);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.works-table td {
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+  line-height: 1.6;
+}
+
+.works-table tr[hidden] {
+  display: none;
+}
+
+.c-thumb {
+  width: 112px;
+}
+
+.c-title {
+  width: 26%;
+}
+
+.c-kubun {
+  width: 20%;
+}
+
+.c-links {
+  width: 13%;
+}
+
+/* 絵の枠（簡略図もアイコンも、大きさ・角の丸み・細い枠線をそろえる） */
+.thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 60px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 区分は「〇〇を／想定した制作」の区切りでだけ折り返す（サイトの .phrase-wrap と同じ考え方。<wbr> の所で折れる） */
+.phrase-wrap {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.thumb-icon {
+  background: var(--cat-bg, #f8fafc);
+  border-color: var(--cat-line, var(--line-strong));
+  color: var(--navy);
+}
+
+.thumb-icon .ic {
+  width: 26px;
+  height: 26px;
+  stroke-width: 1.5;
+}
+
+/* 作品名も言葉の途中で折れない（空白と <wbr> の所でだけ折り返す） */
+.work-name {
+  font-weight: 600;
+  color: var(--navy);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 「こんな困りごとに」の見出しの横の水色のしずく（見出しに1回だけ） */
+.th-problem {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ic-drop {
+  width: 14px;
+  height: 14px;
+  color: #0ea5e9; /* sky-500 */
+}
+
+.demo-mark {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border: 1px solid var(--mint-700);
+  border-radius: 4px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--mint-700);
+  line-height: 1.5;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+
+.c-problem {
+  color: var(--text-sub);
+}
+
+.kubun {
+  font-size: 0.8125rem;
+  color: var(--text);
+}
+
+.in-use {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--sakura-50);
+  border: 1px solid var(--sakura-200);
+  font-size: 0.6875rem;
+  color: var(--navy);
+}
+
+.c-links a {
+  display: inline-block;
+  margin-right: 10px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ===== 詳細ページ ===== */
+.work-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 0.8125rem;
+  color: var(--text-sub);
+}
+
+.cat-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 1px 10px 1px 4px;
+  border-radius: 999px;
+  border: 1px solid var(--cat-line);
+  background: var(--cat-bg);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.cat-label .ic {
+  width: 14px;
+  height: 14px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 1px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: #ffffff;
+  font-size: 0.75rem;
+  color: var(--text-sub);
+}
+
+.detail-summary {
+  margin: 32px 0 24px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.detail-summary dt {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--text-sub);
+}
+
+.detail-summary dd {
+  margin: 0 0 12px;
+}
+
+.detail-summary dd:last-child {
+  margin-bottom: 0;
+}
+
+.toc {
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 0.875rem;
+}
+
+/* 詳細ページの本文は、見出しと同じ幅・同じ左の端にそろえる（文と画像だけ読みやすい幅に） */
+.detail > p,
+.detail > ul,
+.detail > figure,
+.detail > pre,
+.detail > .detail-summary {
+  max-width: 52rem;
+}
+
+.detail h2 {
+  margin: 48px 0 12px;
+  padding-left: 12px;
+  border-left: 4px solid var(--frame-sakura);
+  font-size: 1.25rem;
+}
+
+.detail h3 {
+  margin: 24px 0 8px;
+  font-size: 1.0625rem;
+}
+
+.detail table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.detail th,
+.detail td {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.detail th {
+  background: #f8fafc;
+  white-space: nowrap;
+}
+
+.detail pre {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  overflow-x: auto;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  word-break: normal;
+}
+
+.detail figure {
+  margin: 0 0 24px;
+}
+
+.detail figure img {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.detail figcaption {
+  margin-top: 6px;
+  font-size: 0.8125rem;
+  color: var(--text-sub);
+}
+
+.back-link {
+  margin: 48px 0 0;
+}
+
+/* ===== フッター（サイトと同じ形。メニューと相談の箱は置かない） ===== */
+.site-footer {
+  position: relative;
+  margin-top: 64px;
+  padding: 32px 16px 39px;
+  background: var(--sakura-50);
+  border-top: 1px solid var(--sakura-200);
+  text-align: center;
+}
+
+.site-footer::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 7px;
+  background: linear-gradient(
+    to top,
+    var(--frame-navy) 0,
+    var(--frame-navy) 5px,
+    var(--frame-sakura) 5px,
+    var(--frame-sakura) 100%
+  );
+}
+
+.site-footer .name {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: 0.14em;
+}
+
+.site-footer .role {
+  margin: 2px 0 0;
+  font-size: 0.75rem;
+  color: var(--text-sub);
+  letter-spacing: 0.12em;
+}
+
+.site-footer .copyright {
+  margin: 16px 0 0;
+  font-size: 0.75rem;
+  color: var(--text-sub);
+}
+
+/* ===== スマホ（〜767px） ===== */
+@media (max-width: 767px) {
+  .page-head-inner {
+    padding: 40px 16px 32px;
+  }
+
+  .page-head h1 {
+    font-size: 1.5rem;
+  }
+
+  .leaf-art {
+    width: 140px;
+    opacity: 0.8;
+  }
+
+  .cat-toggle {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 6px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--navy);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .layout {
+    display: block;
+    padding-top: 24px;
+  }
+
+  /* サイドバーは「カテゴリ」ボタンで開くメニューになる */
+  .cat-nav {
+    display: none;
+    position: fixed;
+    top: 64px;
+    right: 16px;
+    left: 16px;
+    z-index: 10;
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    padding: 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 12px 32px rgba(31, 42, 68, 0.15);
+  }
+
+  .cat-nav.is-open {
+    display: block;
+  }
+
+  /* 表は「絵＋文字」の縦の並びにする */
+  .works-table thead {
+    display: none;
+  }
+
+  .works-table,
+  .works-table tbody,
+  .works-table tr,
+  .works-table td {
+    display: block;
+    width: auto;
+  }
+
+  .works-table tr {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    column-gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .works-table tr[hidden] {
+    display: none;
+  }
+
+  .works-table td {
+    padding: 0;
+    border: 0;
+  }
+
+  .works-table .c-thumb {
+    grid-row: 1 / span 4;
+  }
+
+  .c-kubun,
+  .c-links {
+    margin-top: 4px;
+  }
+}

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>福祉施設の予約・管理｜作品目次｜Misako</title>
+    <meta name="description" content="福祉施設の予約の申込から承認、定員の管理、来所の記録、送迎の計画までを Web でまとめて扱える仕組みです。" />
+    <link rel="icon" href="../../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../assets/style.css" />
+  </head>
+  <body>
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-reservation" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M8 3v4M16 3v4M3 10h18M9 15.5l2 2 4-4" /></symbol>
+    </svg>
+
+    <div class="frame-top" aria-hidden="true"></div>
+
+    <header class="page-head">
+      <div class="page-head-inner">
+        <p class="breadcrumb"><a href="../../">← 作品目次へ戻る</a></p>
+        <div class="work-meta">
+          <span class="cat-label cat-reservation"><svg class="ic"><use href="#i-reservation" /></svg>予約・顧客の管理</span><span class="kubun">福祉施設を想定した制作</span>
+        </div>
+        <h1>福祉施設の予約・管理</h1>
+        <ul class="tags"><li>Webアプリ</li><li>React</li><li>TypeScript</li><li>Supabase</li></ul>
+      </div>
+    </header>
+
+    <main class="container detail">
+      <dl class="detail-summary">
+        <dt>困りごと</dt>
+        <dd>予約を電話と台帳で受けていて、定員の確認や来所の記録、送迎の段取りに手間がかかる。</dd>
+        <dt>できること</dt>
+        <dd>予約の申込から承認、定員の管理、来所の記録、送迎の計画までを、Web の画面でまとめて扱えます。定員を超える申込は受け付けない仕組みです。</dd>
+      </dl>
+
+      <ul class="toc" aria-label="このページの目次">
+        <li><a href="#features">主な機能</a></li>
+        <li><a href="#screens">画面</a></li>
+        <li><a href="#flow">仕組みの流れ</a></li>
+        <li><a href="#ideas">工夫したこと</a></li>
+        <li><a href="#tech">使った技術</a></li>
+        <li><a href="#next">今後の拡張</a></li>
+      </ul>
+
+      <h2 id="features">主な機能</h2>
+      <h3>利用する人の画面</h3>
+      <ul>
+        <li>一時ケア・ショートステイの希望日・時間帯・食事・お薬を Web から申し込めます</li>
+        <li>申込の状態（承認待ち・調整の連絡・確定・却下）を一覧で確かめられます</li>
+        <li>スタッフからの個別の連絡と、施設からのお知らせを受け取れます</li>
+      </ul>
+      <h3>スタッフの画面</h3>
+      <table>
+        <thead><tr><th>機能</th><th>中身</th></tr></thead>
+        <tbody>
+          <tr><td>管理のホーム</td><td>今日の定員の状況・承認待ちの数・調整の連絡の数・送迎の数をカードで表示し、残りの枠が少ない日を知らせます</td></tr>
+          <tr><td>予約の承認</td><td>状態で絞り込み、すぐに承認・却下できます。個別の連絡を送ると同時に状態を変えることもできます。一覧は A4 で印刷できます</td></tr>
+          <tr><td>定員の管理</td><td>一時ケア・ショートステイごとに定員と予備の枠を決められます</td></tr>
+          <tr><td>来所・退所の記録</td><td>スタッフが来所と退所を Web で記録し、ホームにすぐ反映されます</td></tr>
+          <tr><td>送迎の計画</td><td>日ごとの迎え・送りの予定（利用する人・時刻・場所・メモ）を登録し、印刷できます</td></tr>
+          <tr><td>利用する人の名簿</td><td>登録・編集・削除と、仮のパスワードの再設定ができます</td></tr>
+          <tr><td>お知らせの一斉配信</td><td>利用する人全員にお知らせを送れます</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="screens">画面</h2>
+      <figure>
+        <img src="images/01_overview.png" alt="管理のホームの画面" loading="lazy" />
+        <figcaption>管理のホーム（画面の名前などはテストのデータ）</figcaption>
+      </figure>
+      <figure>
+        <img src="images/02_input.png" alt="予約の申込の画面" loading="lazy" />
+        <figcaption>予約の申込</figcaption>
+      </figure>
+      <figure>
+        <img src="images/03_processing.png" alt="予約の管理の画面" loading="lazy" />
+        <figcaption>予約の管理</figcaption>
+      </figure>
+      <figure>
+        <img src="images/04_result.png" alt="利用する人のページ" loading="lazy" />
+        <figcaption>利用する人のページ</figcaption>
+      </figure>
+      <figure>
+        <img src="images/05_effect.png" alt="送迎の計画と来所の記録の画面" loading="lazy" />
+        <figcaption>送迎の計画と来所の記録</figcaption>
+      </figure>
+
+      <h2 id="flow">仕組みの流れ</h2>
+      <pre>利用する人：Web で予約を申し込む
+   ▼
+データベース：定員を自動で確かめる（超える時は受け付けない）
+   ▼
+スタッフ：ホームで確かめる
+   ① すぐ承認 → 確定
+   ② 個別の連絡を送る → 調整の連絡 → 承認 → 確定
+   ③ 却下
+   ▼
+利用する人：自分のページで状態と連絡を確かめる
+   ▼
+当日：スタッフが来所を記録 → ホームにすぐ反映
+      送迎の計画で迎え・送りを管理</pre>
+
+      <h2 id="ideas">工夫したこと</h2>
+      <h3>定員を2か所で守る</h3>
+      <p>画面で申込の前に確かめるだけでなく、データベースでも定員を超える登録を止めます。同時に申し込まれても定員を超えない仕組みです。Web の申込と施設が直接受ける申込で、上限の決め方を分けています。</p>
+      <h3>状態を細かく分けて管理</h3>
+      <p>予約の状態を5段階に分け、一覧の色分けと絞り込みで、先に対応するものが分かるようにしました。</p>
+      <h3>紙と一緒に使える印刷</h3>
+      <p>予約の一覧・送迎の計画・連絡の記録を A4 で印刷できるようにし、紙での運用とも合わせやすくしています。</p>
+      <h3>スタッフと利用する人のデータを分ける</h3>
+      <p>画面の切り替えだけでなく、データベースの決まり（行ごとのアクセス制限）でも、見られるデータの範囲を分けています。</p>
+
+      <h2 id="tech">使った技術</h2>
+      <table>
+        <thead><tr><th>分類</th><th>技術</th></tr></thead>
+        <tbody>
+          <tr><td>画面</td><td>React・TypeScript・Tailwind CSS・React Router・Vite</td></tr>
+          <tr><td>データベース</td><td>Supabase（PostgreSQL・行ごとのアクセス制限・Realtime）</td></tr>
+          <tr><td>サーバーの処理</td><td>Supabase Edge Functions</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="next">今後の拡張</h2>
+      <ul>
+        <li>LINE でのお知らせ</li>
+        <li>名簿の検索</li>
+        <li>予約の一覧の自動の更新</li>
+        <li>承認した時に送迎の計画とつなぐ</li>
+        <li>管理画面のスマートフォン対応</li>
+      </ul>
+
+      <p class="back-link"><a href="../../">← 作品目次へ戻る</a></p>
+    </main>
+
+    <footer class="site-footer">
+      <p class="name">Misako</p>
+      <p class="role">AI Automation Engineer</p>
+      <p class="copyright">© 2026 Misako</p>
+    </footer>
+  </body>
+</html>

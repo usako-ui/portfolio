@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>出勤者の Slack 通知｜作品目次｜Misako</title>
+    <meta name="description" content="スタッフのシフト希望を集めて確定表に転記し、その日の出勤者を毎朝 Slack で知らせる GAS の仕組みです。" />
+    <link rel="icon" href="../../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../assets/style.css" />
+  </head>
+  <body>
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-notification" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4l2-2zM10 21h4" /></symbol>
+    </svg>
+
+    <div class="frame-top" aria-hidden="true"></div>
+
+    <header class="page-head">
+      <div class="page-head-inner">
+        <p class="breadcrumb"><a href="../../">← 作品目次へ戻る</a></p>
+        <div class="work-meta">
+          <span class="cat-label cat-notification"><svg class="ic"><use href="#i-notification" /></svg>通知・連携</span><span class="kubun">シフト制の職場を想定した制作</span>
+        </div>
+        <h1>出勤者の Slack 通知</h1>
+        <ul class="tags"><li>Googleで完結</li><li>GAS</li><li>スプレッドシート</li><li>Slack</li></ul>
+      </div>
+    </header>
+
+    <main class="container detail">
+      <dl class="detail-summary">
+        <dt>困りごと</dt>
+        <dd>毎朝「今日の出勤者は誰か」を確かめて、みんなに伝えるのが手間になっている。</dd>
+        <dt>できること</dt>
+        <dd>スタッフのシフト希望を集めて、確定表へ転記します。その日の出勤者を毎朝 Slack で知らせます。</dd>
+      </dl>
+
+      <ul class="toc" aria-label="このページの目次">
+        <li><a href="#features">主な機能</a></li>
+        <li><a href="#screens">画面</a></li>
+        <li><a href="#flow">仕組みの流れ</a></li>
+        <li><a href="#tech">使った技術</a></li>
+        <li><a href="#next">今後の拡張</a></li>
+      </ul>
+
+      <h2 id="features">主な機能</h2>
+      <table>
+        <thead><tr><th>機能</th><th>中身</th></tr></thead>
+        <tbody>
+          <tr><td>シフト希望の受付</td><td>スタッフはスマートフォンの Web の画面か Googleフォームから希望を送れます。スプレッドシートを直接さわらないので、入力のまちがいを減らせます</td></tr>
+          <tr><td>確定表への転記</td><td>集めた希望を確かめて、シフトの確定表へ転記します。CSV を貼ってまとめて登録することもできます</td></tr>
+          <tr><td>毎朝の Slack 通知</td><td>決めた時間に、その日の出勤者を Slack に投稿します。出勤者がいない日も、その旨を知らせます</td></tr>
+          <tr><td>すぐに通知</td><td>メニューから、今日のシフトをすぐに Slack へ送れます</td></tr>
+          <tr><td>記録</td><td>処理の結果とエラーを記録のシートに残します</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="screens">画面</h2>
+      <figure>
+        <img src="images/workflow.png" alt="シフトの希望から Slack の通知までの流れの図" loading="lazy" />
+        <figcaption>業務の流れ</figcaption>
+      </figure>
+      <figure>
+        <img src="images/web_form.png" alt="シフトの希望を入れる Web の画面" loading="lazy" />
+        <figcaption>シフトの希望を入れる画面</figcaption>
+      </figure>
+      <figure>
+        <img src="images/slack_output.png" alt="Slack に投稿された今日の出勤者の一覧" loading="lazy" />
+        <figcaption>Slack の通知（名前はテストのデータ）</figcaption>
+      </figure>
+
+      <h2 id="flow">仕組みの流れ</h2>
+      <pre>1. スタッフがスマートフォン（Web の画面・フォーム）でシフトの希望を送る
+   ▼
+2. 希望のシートに記録 → 確かめて確定表へ転記
+   ▼
+3. 決めた時間に、GAS がその日の出勤者を取り出す
+   ▼
+4. Slack のチャンネルに自動で投稿</pre>
+
+      <h2 id="tech">使った技術</h2>
+      <table>
+        <thead><tr><th>分類</th><th>技術</th></tr></thead>
+        <tbody>
+          <tr><td>自動化</td><td>Google Apps Script（時間で動く処理・フォームの送信で動く処理）</td></tr>
+          <tr><td>データの管理</td><td>Google スプレッドシート・Googleフォーム</td></tr>
+          <tr><td>入力の画面</td><td>HTML・CSS（GAS の Web アプリ）</td></tr>
+          <tr><td>通知</td><td>Slack（Incoming Webhook）</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="next">今後の拡張</h2>
+      <ul>
+        <li>いくつかのチャンネルへ同時に知らせる</li>
+        <li>Googleカレンダーへの反映</li>
+        <li>エラーの記録を見る画面</li>
+      </ul>
+
+      <p class="back-link"><a href="../../">← 作品目次へ戻る</a></p>
+    </main>
+
+    <footer class="site-footer">
+      <p class="name">Misako</p>
+      <p class="role">AI Automation Engineer</p>
+      <p class="copyright">© 2026 Misako</p>
+    </footer>
+  </body>
+</html>

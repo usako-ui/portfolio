@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+  <!-- もと：LINE のトーク画面（上の見出し・右に送った写真・左にアイコンと短い返事・完成の印から始まる長い返事の吹き出し・下の入力欄） -->
+  <rect width="160" height="100" fill="#fff"/>
+  <path d="M0 10h160" stroke="#e2e8f0" stroke-width=".6"/>
+  <circle cx="7" cy="5" r="2" fill="#94a3b8"/>
+  <rect x="11" y="4" width="24" height="2.2" rx="1.1" fill="#1f2a44"/>
+  <g fill="#475569"><rect x="138" y="3.5" width="3" height="3" rx=".6"/><rect x="145" y="3.5" width="3" height="3" rx=".6"/><rect x="152" y="3.5" width="2" height="3" rx=".6"/></g>
+  <rect x="122" y="12" width="32" height="12" rx="2" fill="#cbd5e1"/>
+  <rect x="5" y="28" width="7" height="7" rx="2" fill="#f1f5f9" stroke="#cbd5e1" stroke-width=".5"/>
+  <rect x="15" y="28" width="56" height="7" rx="3.5" fill="#f1f5f9"/>
+  <rect x="19" y="30.8" width="44" height="1.4" rx=".7" fill="#94a3b8"/>
+  <rect x="5" y="40" width="7" height="7" rx="2" fill="#f1f5f9" stroke="#cbd5e1" stroke-width=".5"/>
+  <rect x="15" y="40" width="96" height="50" rx="4" fill="#f1f5f9"/>
+  <rect x="19" y="44" width="3.5" height="3.5" rx=".8" fill="#14b8a6"/>
+  <rect x="25" y="45" width="24" height="1.6" rx=".8" fill="#475569"/>
+  <g fill="#94a3b8"><rect x="19" y="51" width="60" height="1.4" rx=".7"/><rect x="19" y="56" width="54" height="1.4" rx=".7"/><rect x="19" y="59.5" width="64" height="1.4" rx=".7"/><rect x="19" y="64" width="80" height="1.4" rx=".7"/><rect x="19" y="67.5" width="88" height="1.4" rx=".7"/><rect x="19" y="71" width="70" height="1.4" rx=".7"/><rect x="19" y="76" width="64" height="1.4" rx=".7"/><rect x="19" y="79.5" width="70" height="1.4" rx=".7"/><rect x="19" y="84" width="76" height="1.4" rx=".7"/></g>
+  <path d="M0 92h160" stroke="#e2e8f0" stroke-width=".6"/>
+  <rect x="5" y="95" width="24" height="1.4" rx=".7" fill="#cbd5e1"/>
+</svg>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>売上の集計と未入金のお知らせ｜作品目次｜Misako</title>
+    <meta name="description" content="売上を入力すると日ごと・月ごとに自動で集計し、未入金の案件をメールで知らせる GAS の仕組みです。" />
+    <link rel="icon" href="../../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../assets/style.css" />
+  </head>
+  <body>
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-record" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-4M12 16V7M17 16v-7" /></symbol>
+    </svg>
+
+    <div class="frame-top" aria-hidden="true"></div>
+
+    <header class="page-head">
+      <div class="page-head-inner">
+        <p class="breadcrumb"><a href="../../">← 作品目次へ戻る</a></p>
+        <div class="work-meta">
+          <span class="cat-label cat-record"><svg class="ic"><use href="#i-record" /></svg>記録・集計</span><span class="kubun">フリーランスを想定した制作</span>
+        </div>
+        <h1>売上の集計と未入金のお知らせ</h1>
+        <ul class="tags"><li>Googleで完結</li><li>GAS</li><li>スプレッドシート</li><li>Gmail</li></ul>
+      </div>
+    </header>
+
+    <main class="container detail">
+      <dl class="detail-summary">
+        <dt>困りごと</dt>
+        <dd>売上の集計を手で行っていて、未入金の案件に気づくのが遅れてしまう。</dd>
+        <dt>できること</dt>
+        <dd>売上を入力すると、日ごと・月ごとに自動で集計し、画面で状況を一覧できます。未入金の案件があれば、メールで知らせます。</dd>
+      </dl>
+
+      <ul class="toc" aria-label="このページの目次">
+        <li><a href="#features">主な機能</a></li>
+        <li><a href="#screens">画面</a></li>
+        <li><a href="#flow">仕組みの流れ</a></li>
+        <li><a href="#ideas">工夫したこと</a></li>
+        <li><a href="#tech">使った技術</a></li>
+        <li><a href="#next">今後の拡張</a></li>
+      </ul>
+
+      <h2 id="features">主な機能</h2>
+      <table>
+        <thead><tr><th>機能</th><th>中身</th></tr></thead>
+        <tbody>
+          <tr><td>最初の準備</td><td>メニューから選ぶだけで、5つのシートと見出し・選ぶ欄を作ります。2回目に動かしても、入っているデータは消えません</td></tr>
+          <tr><td>入力の手助け</td><td>売上を1行入れると、識別の番号を自動で振ります。振り方は3通りから設定のシートで選べます</td></tr>
+          <tr><td>日ごと・月ごとの集計</td><td>決めた時間に自動で集計します。休みの曜日や除く日は設定のシートで決められます</td></tr>
+          <tr><td>メールのお知らせ</td><td>日ごと・月ごとの売上のまとめと、未入金・保留・キャンセルのお知らせを Gmail で送ります。対象がない日は送りません</td></tr>
+          <tr><td>記録とエラーのお知らせ</td><td>処理の結果をすべて記録し、エラーの時は管理する人にメールで知らせます</td></tr>
+          <tr><td>設定のシート</td><td>通知の時間・状態の選択肢・担当する人・番号の振り方を、コードを触らずにシートで変えられます</td></tr>
+          <tr><td>Web の画面</td><td>ダッシュボード・売上の入力・日ごと／月ごとのレポート・設定・記録の6つの画面を、PC とスマートフォンで使えます</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="screens">画面</h2>
+      <figure>
+        <img src="images/01_dashboard.png" alt="ダッシュボード。今月の売上と直近の案件の表が並んでいる" loading="lazy" />
+        <figcaption>ダッシュボード</figcaption>
+      </figure>
+      <figure>
+        <img src="images/02_input.png" alt="売上の入力の画面" loading="lazy" />
+        <figcaption>売上の入力</figcaption>
+      </figure>
+      <figure>
+        <img src="images/03_monthly.png" alt="月ごとのレポートの画面" loading="lazy" />
+        <figcaption>月ごとのレポート</figcaption>
+      </figure>
+      <figure>
+        <img src="images/04_alert_mail.png" alt="未入金と保留のお知らせのメール" loading="lazy" />
+        <figcaption>未入金・保留のお知らせのメール（テストのデータ）</figcaption>
+      </figure>
+      <figure>
+        <img src="images/05_spreadsheet.png" alt="売上の台帳と設定のスプレッドシート" loading="lazy" />
+        <figcaption>スプレッドシート（売上の台帳・設定）</figcaption>
+      </figure>
+
+      <h2 id="flow">仕組みの流れ</h2>
+      <pre>入力：スプレッドシートか Web の画面で売上を1行入れる
+   └─ 識別の番号を自動で振る
+毎日・決めた時間に自動で
+   ① 入金の期日を過ぎた案件を見つける
+   ② 日ごとに集計する
+   ③ 売上のまとめと、お知らせのメールを送る
+   └─ 記録のシートに残す
+毎月・決めた日に自動で
+   ④ 月ごとに集計する（担当する人ごとの内訳つき）
+   ⑤ 月のまとめのメールを送る
+手動：メニューか Web の画面から、いつでも動かせる</pre>
+
+      <h2 id="ideas">工夫したこと</h2>
+      <h3>日付の形のちがいをそろえる</h3>
+      <p>スプレッドシートの日付は、環境によって形がちがって返ってきます。共通の処理で同じ形にそろえてから比べ、日付のずれで集計が狂わないようにしています。</p>
+      <h3>設定とコードを分ける</h3>
+      <p>通知の時間や担当する人などは、すべて設定のシートから読みます。コードを触らずに、運用の設定を変えられます。</p>
+      <h3>スプレッドシートと Web の画面の両方で使える</h3>
+      <p>スプレッドシートを開かなくても、スマートフォンからダッシュボードを見たり、売上を入れたりできます。</p>
+
+      <h2 id="tech">使った技術</h2>
+      <table>
+        <thead><tr><th>分類</th><th>技術</th></tr></thead>
+        <tbody>
+          <tr><td>自動化</td><td>Google Apps Script（時間で動く処理・編集で動く処理）</td></tr>
+          <tr><td>データの管理</td><td>Google スプレッドシート</td></tr>
+          <tr><td>メール</td><td>Gmail</td></tr>
+          <tr><td>Web の画面</td><td>HTML・CSS・JavaScript（GAS の Web アプリ）・Chart.js</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="next">今後の拡張</h2>
+      <ul>
+        <li>メールのほかの知らせ方（LINE など）</li>
+        <li>請求書の自動の作成と PDF の書き出し</li>
+        <li>案件の状態の工程表</li>
+        <li>スマートフォンからの写真・領収書の添付</li>
+        <li>売上の目標と達成の割合の表示</li>
+      </ul>
+
+      <p class="back-link"><a href="../../">← 作品目次へ戻る</a></p>
+    </main>
+
+    <footer class="site-footer">
+      <p class="name">Misako</p>
+      <p class="role">AI Automation Engineer</p>
+      <p class="copyright">© 2026 Misako</p>
+    </footer>
+  </body>
+</html>

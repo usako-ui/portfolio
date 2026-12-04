@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+  <!-- もと：チャットの画面（暗い色のサイドバーとミントのボタン・右に質問の吹き出し・左に答えと出典のリンクと出典のカード・下の入力欄） -->
+  <rect width="160" height="100" fill="#f8fafc"/>
+  <rect width="34" height="100" fill="#1f2a44"/>
+  <rect x="4" y="5" width="7" height="7" rx="2" fill="#14b8a6"/>
+  <rect x="14" y="7" width="14" height="2.5" rx="1.2" fill="#fff" opacity=".7"/>
+  <rect x="4" y="17" width="26" height="7" rx="2.5" fill="#14b8a6"/>
+  <rect x="3" y="29" width="28" height="7" rx="2.5" fill="#0f766e" opacity=".6"/>
+  <g fill="#fff" opacity=".5"><rect x="7" y="32" width="14" height="1.8" rx=".9"/><rect x="7" y="41" width="14" height="1.8" rx=".9"/><rect x="7" y="49" width="16" height="1.8" rx=".9"/><rect x="7" y="57" width="12" height="1.8" rx=".9"/><rect x="7" y="68" width="16" height="1.8" rx=".9"/><rect x="7" y="75" width="10" height="1.8" rx=".9"/></g>
+  <rect x="34" width="126" height="12" fill="#fff"/>
+  <path d="M34 12h126" stroke="#e2e8f0" stroke-width=".8"/>
+  <rect x="39" y="4" width="16" height="2.5" rx="1.2" fill="#1f2a44"/>
+  <rect x="39" y="8" width="26" height="1.5" rx=".7" fill="#cbd5e1"/>
+  <rect x="134" y="3.5" width="14" height="5" rx="1.5" fill="#fff" stroke="#e2e8f0" stroke-width=".6"/>
+  <rect x="118" y="17" width="36" height="7" rx="3.5" fill="#1f2a44"/>
+  <rect x="38" y="28" width="6" height="6" rx="1.5" fill="#14b8a6"/>
+  <rect x="47" y="28" width="107" height="8" rx="3" fill="#fff" stroke="#e2e8f0" stroke-width=".6"/>
+  <rect x="51" y="31" width="70" height="2" rx="1" fill="#94a3b8"/>
+  <g fill="#14b8a6"><rect x="49" y="40" width="34" height="1.8" rx=".9"/><rect x="49" y="44" width="34" height="1.8" rx=".9"/><rect x="49" y="48" width="28" height="1.8" rx=".9"/></g>
+  <g fill="#fff" stroke="#e2e8f0" stroke-width=".6"><rect x="49" y="52" width="30" height="8" rx="1.5"/><rect x="81" y="52" width="30" height="8" rx="1.5"/><rect x="113" y="52" width="26" height="8" rx="1.5"/></g>
+  <g fill="none" stroke="#ff9db8" stroke-width=".6"><rect x="51" y="54" width="2.6" height="3.4" rx=".4"/><rect x="83" y="54" width="2.6" height="3.4" rx=".4"/><rect x="115" y="54" width="2.6" height="3.4" rx=".4"/></g>
+  <g fill="#fff" stroke="#e2e8f0" stroke-width=".6"><rect x="49" y="63" width="14" height="4" rx="1"/><rect x="65" y="63" width="18" height="4" rx="1"/></g>
+  <rect x="34" y="86" width="126" height="14" fill="#fff"/>
+  <path d="M34 86h126" stroke="#e2e8f0" stroke-width=".8"/>
+  <rect x="38" y="89" width="118" height="8" rx="3" fill="#f8fafc" stroke="#e2e8f0" stroke-width=".6"/>
+  <rect x="148" y="90.5" width="5" height="5" rx="1.2" fill="#e2e8f0"/>
+</svg>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>英単語テストの自動作成｜作品目次｜Misako</title>
+    <meta name="description" content="単語の一覧から条件を選ぶだけで、英単語テストの問題と解答のシートを作る Excel VBA の仕組みです。" />
+    <link rel="icon" href="../../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../assets/style.css" />
+  </head>
+  <body>
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-document" viewBox="0 0 24 24"><path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4M13 3l5 5M13 3v5h5" /><circle cx="16" cy="16" r="3" /><path d="M18.3 18.3 21 21" /></symbol>
+    </svg>
+
+    <div class="frame-top" aria-hidden="true"></div>
+
+    <header class="page-head">
+      <div class="page-head-inner">
+        <p class="breadcrumb"><a href="../../">← 作品目次へ戻る</a></p>
+        <div class="work-meta">
+          <span class="cat-label cat-document"><svg class="ic"><use href="#i-document" /></svg>文書の検索・整理・資料づくり</span><span class="kubun">学習塾を想定した制作</span>
+        </div>
+        <h1>英単語テストの自動作成</h1>
+        <ul class="tags"><li>Excelで完結</li><li>Excel VBA</li></ul>
+      </div>
+    </header>
+
+    <main class="container detail">
+      <dl class="detail-summary">
+        <dt>困りごと</dt>
+        <dd>単語テストを作るたびに、問題と解答を手で並べて作っていて、準備に手間がかかる。</dd>
+        <dt>できること</dt>
+        <dd>単語の一覧から、カテゴリーか番号の範囲を選ぶだけで、問題と解答のシートを作ります。英語から日本語・日本語から英語の切り替え、出題順のランダム、印刷にも対応しています。</dd>
+      </dl>
+
+      <ul class="toc" aria-label="このページの目次">
+        <li><a href="#features">主な機能</a></li>
+        <li><a href="#screens">画面</a></li>
+        <li><a href="#flow">仕組みの流れ</a></li>
+        <li><a href="#ideas">工夫したこと</a></li>
+        <li><a href="#tech">使った技術</a></li>
+        <li><a href="#next">今後の拡張</a></li>
+      </ul>
+
+      <h2 id="features">主な機能</h2>
+      <h3>1. 出題の条件を選ぶ</h3>
+      <ul>
+        <li>出題する単語：カテゴリー（例：中1の中間試験）か、単語の番号の範囲</li>
+        <li>出題の向き：英語から日本語／日本語から英語</li>
+        <li>並び順：登録した順／ランダム</li>
+      </ul>
+      <h3>2. 問題と解答のシートを自動で作る</h3>
+      <p>タイトルの行（テスト名・級・名前の欄）と、罫線の付いた解答欄を作ります。問題の数に合わせて2列の並びを変え、A4 の1ページに収めます。解答のシートは同じ並びで答えが入ります。</p>
+      <h3>3. ボタンひとつで印刷</h3>
+      <p>「テストを印刷」のボタンで、1ページ目に問題、2ページ目に解答を続けて印刷します。</p>
+      <h3>4. 最初の準備も自動</h3>
+      <p>準備の処理を1回動かすと、4つのシート・見本の単語・選ぶ欄・ボタンができ、すぐに使い始められます。</p>
+
+      <h2 id="screens">画面</h2>
+      <figure>
+        <img src="images/01_setting.png" alt="出題の条件を選ぶ設定のシート" loading="lazy" />
+        <figcaption>設定のシート（条件を選ぶ）</figcaption>
+      </figure>
+      <figure>
+        <img src="images/02_question.png" alt="自動で作られた問題のシート" loading="lazy" />
+        <figcaption>問題のシート</figcaption>
+      </figure>
+      <figure>
+        <img src="images/03_answer.png" alt="自動で作られた解答のシート" loading="lazy" />
+        <figcaption>解答のシート</figcaption>
+      </figure>
+
+      <h2 id="flow">仕組みの流れ</h2>
+      <pre>1. 単語のシートに、カテゴリー・番号・英語・日本語を登録
+   ▼
+2. 設定のシートで条件を選ぶ
+   （範囲・出題の向き・並び順・テスト名・級）
+   ▼
+3. 「テスト作成」のボタンを押す
+   ├─ 条件に合う単語を取り出す
+   ├─ ランダムなら順番を入れ替える
+   ├─ 問題と解答のシートに書き出す
+   └─ 印刷の設定を整える
+   ▼
+4. 「テストを印刷」のボタンで、問題と解答を印刷</pre>
+
+      <h2 id="ideas">工夫したこと</h2>
+      <h3>シートの名前を変えても動く</h3>
+      <p>シートの見出し（タブ）の名前を変えられても動くように、シートを内部の名前で扱っています。</p>
+      <h3>偏りのないランダムな並び</h3>
+      <p>出題順を入れ替える時に、偏りの出にくい決まった手順を使っています。</p>
+      <h3>まとめて書き込む</h3>
+      <p>問題を1マスずつではなく、まとめてシートに書き込むようにしています。</p>
+      <h3>文字化けを防ぐ</h3>
+      <p>コードの中の日本語が文字化けしないように、文字を番号で指定しています。</p>
+      <h3>印刷の設定を自動で整える</h3>
+      <p>印刷の範囲・余白・文字の大きさを自動で決め、A4 にきれいに収まるようにしています。</p>
+
+      <h2 id="tech">使った技術</h2>
+      <table>
+        <thead><tr><th>分類</th><th>技術</th><th>選んだ理由</th></tr></thead>
+        <tbody>
+          <tr><td>自動化</td><td>Excel VBA</td><td>学習塾で使い慣れた Excel だけで動き、新しい道具を入れなくてよい</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="next">今後の拡張</h2>
+      <ul>
+        <li>カテゴリーを複数まとめて選ぶ</li>
+        <li>出題の数を自由に決める</li>
+        <li>画像つきの単語</li>
+        <li>CSV での書き出し</li>
+        <li>作ったテストの記録</li>
+      </ul>
+
+      <p class="back-link"><a href="../../">← 作品目次へ戻る</a></p>
+    </main>
+
+    <footer class="site-footer">
+      <p class="name">Misako</p>
+      <p class="role">AI Automation Engineer</p>
+      <p class="copyright">© 2026 Misako</p>
+    </footer>
+  </body>
+</html>

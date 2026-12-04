@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ネイルサロンの実績・在庫の集計｜作品目次｜Misako</title>
+    <meta name="description" content="予約管理サービスの CSV から、スタッフ別の実績・顧客・在庫を自動で集計する GAS の仕組みです。" />
+    <link rel="icon" href="../../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../assets/style.css" />
+  </head>
+  <body>
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-record" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-4M12 16V7M17 16v-7" /></symbol>
+    </svg>
+
+    <div class="frame-top" aria-hidden="true"></div>
+
+    <header class="page-head">
+      <div class="page-head-inner">
+        <p class="breadcrumb"><a href="../../">← 作品目次へ戻る</a></p>
+        <div class="work-meta">
+          <span class="cat-label cat-record"><svg class="ic"><use href="#i-record" /></svg>記録・集計</span><span class="kubun">ネイルサロンを想定した制作</span>
+        </div>
+        <h1>ネイルサロンの実績・在庫の集計</h1>
+        <ul class="tags"><li>Googleで完結</li><li>GAS</li><li>スプレッドシート</li></ul>
+      </div>
+    </header>
+
+    <main class="container detail">
+      <dl class="detail-summary">
+        <dt>困りごと</dt>
+        <dd>予約管理サービスのデータを手で写して毎月の実績を集計していて、在庫が今いくつあるかもすぐには分からない。</dd>
+        <dt>できること</dt>
+        <dd>予約管理サービスの CSV を取り込むと、スタッフ別の実績・顧客・在庫を自動で集計します。同じお客様の記録を1つにまとめ、在庫が少なくなると発注の目安を知らせます。</dd>
+      </dl>
+
+      <ul class="toc" aria-label="このページの目次">
+        <li><a href="#features">主な機能</a></li>
+        <li><a href="#screens">画面</a></li>
+        <li><a href="#flow">仕組みの流れ</a></li>
+        <li><a href="#ideas">工夫したこと</a></li>
+        <li><a href="#tech">使った技術</a></li>
+        <li><a href="#next">今後の拡張</a></li>
+      </ul>
+
+      <h2 id="features">主な機能</h2>
+      <h3>1. CSV の取り込み</h3>
+      <p>予約管理サービスからダウンロードした「予約一覧」「売上明細」の CSV をシートに貼ると、GAS が読み取って整えます。来店日・担当スタッフ・顧客・メニューを分け、形のおかしい行は除きます。</p>
+
+      <h3>2. スタッフ別の実績表</h3>
+      <p>スタッフ名を入れてボタンを押すと、そのスタッフの来店の記録と主な項目が一覧になります。</p>
+      <table>
+        <thead><tr><th>項目</th><th>中身</th></tr></thead>
+        <tbody>
+          <tr><td>来店日・お客様名</td><td>基本の情報</td></tr>
+          <tr><td>担当回数・全来店回数</td><td>そのスタッフが担当した回数と、お店全体での来店の回数</td></tr>
+          <tr><td>指名・新規</td><td>来店ごとの区分</td></tr>
+          <tr><td>自顧客・顧初</td><td>担当2回目以降のお客様か、初めて担当するお客様かを自動で判定</td></tr>
+          <tr><td>次回予約・店販</td><td>次の予約と商品の購入の有無（列だけ用意）</td></tr>
+        </tbody>
+      </table>
+
+      <h3>3. 同じお客様の記録をまとめる</h3>
+      <p>予約管理サービスには共通の顧客 ID がないため、フリガナと電話番号の下4桁を組み合わせた「顧客キー」で同じ方かを判定します。電話番号がない時は「要確認」の印を付け、人が確かめてからまとめます。</p>
+
+      <h3>4. 在庫の記録と今の在庫</h3>
+      <p>スタッフがスプレッドシート（スマートフォンのアプリからも入力できます）に在庫の動きを入れると、今の在庫を計算します。入荷・使用・店販・取り置き・廃棄・棚卸しの調整に対応しています。</p>
+      <pre>今の在庫 ＝ 初めの在庫 ＋ 入荷 − 使用 − 店販 ± 調整</pre>
+
+      <h3>5. 発注の目安のお知らせ</h3>
+      <p>商品ごとに決めた数を下回ると、発注リストに表示します。担当者はリストを見て発注するだけです。</p>
+
+      <h2 id="screens">画面</h2>
+      <figure>
+        <img src="images/01_individual-report_color-rows.png" alt="スタッフ別の実績表。来店の記録が色分けで表示されている" loading="lazy" />
+        <figcaption>スタッフ別の実績表（顧初は淡い緑、自顧客は淡い青で色分け）</figcaption>
+      </figure>
+      <figure>
+        <img src="images/02_customer-master_confirm-flag.png" alt="顧客の一覧。顧客キーと要確認の印が表示されている" loading="lazy" />
+        <figcaption>顧客の一覧（顧客キーと要確認の印）</figcaption>
+      </figure>
+      <figure>
+        <img src="images/03_inventory-ledger_order-alert.png" alt="在庫の台帳。決めた数を下回った商品に発注の印が表示されている" loading="lazy" />
+        <figcaption>在庫の台帳（決めた数を下回った商品に発注の印）</figcaption>
+      </figure>
+
+      <h2 id="flow">仕組みの流れ</h2>
+      <pre>予約管理サービス
+   │  CSV をダウンロード（予約一覧・売上明細）
+   ▼
+スプレッドシートの「CSV 貼り付け」シート
+   │  GAS が処理
+   ├─ 顧客キーを作る（フリガナ＋電話番号の下4桁）
+   ├─ 同じお客様かを判定 → 判定できない時は「要確認」
+   ▼
+自動で作られるシート
+   ① 顧客の一覧　② スタッフ別の実績表
+   ③ 在庫の台帳　④ 発注リスト
+   ▲
+スタッフの在庫の入力（PC・スマートフォン）</pre>
+
+      <h2 id="ideas">工夫したこと</h2>
+      <h3>判定できないものは人が確かめる</h3>
+      <p>すべてを機械で決めず、電話番号がないなど判定できない記録には「要確認」の印を付けました。間違ってまとめてしまうことを防ぎ、現場で確かめやすくしています。</p>
+      <h3>色で一目で分かる実績表</h3>
+      <p>実績表の行に、顧初は淡い緑、自顧客は淡い青の色を自動で付けます。</p>
+      <h3>在庫は「動き」を記録して計算する</h3>
+      <p>今の在庫の数を直接書くのではなく、入荷や使用などの動きをすべて記録し、合計から計算します。いつ・誰が・どれだけ動かしたかが残るので、数が合わない時に原因を追えます。</p>
+
+      <h2 id="tech">使った技術</h2>
+      <table>
+        <thead><tr><th>分類</th><th>技術</th><th>選んだ理由</th></tr></thead>
+        <tbody>
+          <tr><td>自動化</td><td>Google Apps Script（GAS）</td><td>スプレッドシートと一緒に動き、サーバーを用意しなくてよい</td></tr>
+          <tr><td>データの管理</td><td>Google スプレッドシート</td><td>お店で使い慣れていて、新しい道具を覚えなくてよい</td></tr>
+          <tr><td>データの連携</td><td>CSV</td><td>今の予約管理サービスの使い方を変えずに導入できる</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="next">今後の拡張</h2>
+      <ul>
+        <li>一度まとめたお客様の情報を、次の取り込みにも引き継ぐ</li>
+        <li>お店全体の月ごとのまとめを自動で作る</li>
+        <li>CSV の列の順番が変わっても読み取れる設定のシート</li>
+        <li>スタッフごとに見られる範囲を分ける</li>
+        <li>発注の目安や月のまとめを、メールや LINE で知らせる</li>
+      </ul>
+
+      <p class="back-link"><a href="../../">← 作品目次へ戻る</a></p>
+    </main>
+
+    <footer class="site-footer">
+      <p class="name">Misako</p>
+      <p class="role">AI Automation Engineer</p>
+      <p class="copyright">© 2026 Misako</p>
+    </footer>
+  </body>
+</html>

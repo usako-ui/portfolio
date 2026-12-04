@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+  <!-- もと：個人実績表（ネイビーの見出しの行・緑と青の色分けの行・下のシートのタブ） -->
+  <rect width="160" height="100" fill="#fff"/>
+  <rect x="6" y="6" width="7" height="9" rx="1.5" fill="#14b8a6"/>
+  <rect x="17" y="6" width="34" height="3" rx="1.5" fill="#1f2a44"/>
+  <rect x="17" y="12" width="56" height="2" rx="1" fill="#cbd5e1"/>
+  <rect x="5" y="19" width="150" height="7" rx="3.5" fill="#f1f5f9"/>
+  <rect x="5" y="29" width="150" height="4" fill="#f1f5f9"/>
+  <rect x="5" y="33" width="8" height="59" fill="#f8fafc"/>
+  <rect x="15" y="35" width="16" height="4" fill="#e2e8f0"/>
+  <rect x="32" y="35" width="16" height="4" fill="#fff7ed" stroke="#fde68a" stroke-width=".5"/>
+  <rect x="15" y="41" width="60" height="2" rx="1" fill="#cbd5e1"/>
+  <rect x="15" y="45" width="140" height="6" fill="#1f2a44"/>
+  <rect x="15" y="51" width="140" height="5" fill="#d1fae5"/>
+  <rect x="15" y="56" width="140" height="10" fill="#e0f2fe"/>
+  <rect x="15" y="66" width="140" height="10" fill="#d1fae5"/>
+  <rect x="15" y="76" width="140" height="5" fill="#e0f2fe"/>
+  <rect x="15" y="81" width="140" height="5" fill="#d1fae5"/>
+  <g stroke="#fff" stroke-width=".6"><path d="M15 56h140M15 61h140M15 66h140M15 71h140M15 76h140M15 81h140M15 86h140"/><path d="M35 45v41M55 45v41M75 45v41M95 45v41M115 45v41M135 45v41"/></g>
+  <rect y="92" width="160" height="8" fill="#f8fafc"/>
+  <g fill="#e2e8f0"><rect x="20" y="94" width="18" height="4" rx="1"/><rect x="41" y="94" width="18" height="4" rx="1"/><rect x="62" y="94" width="18" height="4" rx="1"/><rect x="104" y="94" width="18" height="4" rx="1"/></g>
+  <rect x="83" y="94" width="18" height="4" rx="1" fill="#ccfbef" stroke="#0f766e" stroke-width=".5"/>
+</svg>

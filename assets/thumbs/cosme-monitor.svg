@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+  <!-- もと：応募管理のシート（濃い緑の見出しの行・合否の列の緑と赤の色・審査中の行の淡い黄色・赤い行・下のシートのタブ） -->
+  <rect width="160" height="100" fill="#fff"/>
+  <rect x="6" y="6" width="7" height="9" rx="1.5" fill="#14b8a6"/>
+  <rect x="17" y="6" width="44" height="3" rx="1.5" fill="#1f2a44"/>
+  <rect x="17" y="12" width="60" height="2" rx="1" fill="#cbd5e1"/>
+  <rect x="5" y="19" width="150" height="7" rx="3.5" fill="#f1f5f9"/>
+  <rect x="5" y="29" width="150" height="4" fill="#f1f5f9"/>
+  <rect x="5" y="33" width="8" height="59" fill="#f8fafc"/>
+  <rect x="13" y="34" width="142" height="6" fill="#0f766e"/>
+  <rect x="13" y="54" width="142" height="5" fill="#fef9c3"/>
+  <rect x="13" y="69" width="142" height="5" fill="#ffe4e9"/>
+  <g fill="#d1fae5"><rect x="103" y="40" width="14" height="5"/><rect x="103" y="49" width="14" height="5" transform="translate(0 0)"/><rect x="103" y="59" width="14" height="5"/></g>
+  <rect x="103" y="45" width="14" height="4" fill="#ffe4e9"/>
+  <rect x="103" y="64" width="14" height="5" fill="#ffe4e9"/>
+  <g stroke="#e2e8f0" stroke-width=".5"><path d="M13 45h142M13 49h142M13 54h142M13 59h142M13 64h142M13 69h142M13 74h142M13 79h142M13 84h142M13 89h142"/><path d="M27 34v58M41 34v58M55 34v58M69 34v58M83 34v58M103 34v58M117 34v58M131 34v58"/></g>
+  <rect y="92" width="160" height="8" fill="#f8fafc"/>
+  <g fill="#e2e8f0"><rect x="20" y="94" width="16" height="4" rx="1"/><rect x="39" y="94" width="16" height="4" rx="1"/><rect x="77" y="94" width="16" height="4" rx="1"/><rect x="96" y="94" width="16" height="4" rx="1"/></g>
+  <rect x="58" y="94" width="16" height="4" rx="1" fill="#ccfbef" stroke="#0f766e" stroke-width=".5"/>
+</svg>

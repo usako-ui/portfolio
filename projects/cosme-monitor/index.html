@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>コスメモニターの会員・応募の管理｜作品目次｜Misako</title>
+    <meta name="description" content="会員・案件・応募をまとめて管理し、締切と残りの枠から審査の優先度を出す GAS とスプレッドシートの仕組みです。" />
+    <link rel="icon" href="../../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../assets/style.css" />
+  </head>
+  <body>
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-reservation" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M8 3v4M16 3v4M3 10h18M9 15.5l2 2 4-4" /></symbol>
+    </svg>
+
+    <div class="frame-top" aria-hidden="true"></div>
+
+    <header class="page-head">
+      <div class="page-head-inner">
+        <p class="breadcrumb"><a href="../../">← 作品目次へ戻る</a></p>
+        <div class="work-meta">
+          <span class="cat-label cat-reservation"><svg class="ic"><use href="#i-reservation" /></svg>予約・顧客の管理</span><span class="kubun">化粧品モニター募集を想定した制作</span>
+        </div>
+        <h1>コスメモニターの会員・応募の管理</h1>
+        <ul class="tags"><li>Googleで完結</li><li>GAS</li><li>スプレッドシート</li></ul>
+      </div>
+    </header>
+
+    <main class="container detail">
+      <dl class="detail-summary">
+        <dt>困りごと</dt>
+        <dd>会員・案件・応募の情報が別々の表に分かれていて、審査の順番決めや合格者の一覧づくりに手間がかかる。</dd>
+        <dt>できること</dt>
+        <dd>会員・案件・応募をまとめて管理し、ID を自動で振ります。締切と残りの枠から審査の優先度を出し、合否を入れると合格者の一覧ができます。</dd>
+      </dl>
+
+      <ul class="toc" aria-label="このページの目次">
+        <li><a href="#features">主な機能</a></li>
+        <li><a href="#screens">画面</a></li>
+        <li><a href="#flow">仕組みの流れ</a></li>
+        <li><a href="#ideas">工夫したこと</a></li>
+        <li><a href="#tech">使った技術</a></li>
+        <li><a href="#next">今後の拡張</a></li>
+      </ul>
+
+      <h2 id="features">主な機能</h2>
+      <table>
+        <thead><tr><th>シート</th><th>中身</th></tr></thead>
+        <tbody>
+          <tr><td>会員の管理</td><td>モニター会員の基本の情報をまとめて管理し、入力と同時に会員の番号を振ります。年代・肌のタイプ・状態は選ぶ欄です</td></tr>
+          <tr><td>案件の管理</td><td>モニター案件の商品・募集の人数・応募の期間・条件を管理し、案件の番号を自動で振ります</td></tr>
+          <tr><td>応募の管理</td><td>1行が「1人×1案件」の応募です。会員の番号と案件の番号から、名前・案件名・締切を自動で表示します。締切と残りの枠から審査の優先度（高・中・低と残りの日数）を出し、合否を選ぶと決定日が入ります</td></tr>
+          <tr><td>集計</td><td>案件ごとの応募の数・合格の数・残りの枠・埋まった割合を一覧にし、残りの枠や締切が近いものを色で知らせます</td></tr>
+          <tr><td>配信の対象の抽出</td><td>案件の番号を入れるだけで、合格した人の一覧を表示します</td></tr>
+        </tbody>
+      </table>
+      <p>応募の管理の色分け：合格は淡い緑、不合格は淡い赤、審査中で優先度が高い行は淡い赤、中の行は淡い黄色です。</p>
+
+      <h2 id="screens">画面</h2>
+      <figure>
+        <img src="images/01_app_management.png" alt="応募の管理のシート。審査の優先度と合否が色分けされている" loading="lazy" />
+        <figcaption>応募の管理（審査の優先度・色分け。名前はテストのデータ）</figcaption>
+      </figure>
+      <figure>
+        <img src="images/02_summary_dashboard.png" alt="案件ごとの集計のシート" loading="lazy" />
+        <figcaption>集計</figcaption>
+      </figure>
+      <figure>
+        <img src="images/03_delivery_list.png" alt="合格した人の一覧を取り出すシート" loading="lazy" />
+        <figcaption>配信の対象の抽出</figcaption>
+      </figure>
+      <figure>
+        <img src="images/04_notify_log.png" alt="通知の記録のシート" loading="lazy" />
+        <figcaption>通知の記録</figcaption>
+      </figure>
+      <figure>
+        <img src="images/05_menu.png" alt="スプレッドシートに追加したメニュー" loading="lazy" />
+        <figcaption>追加したメニュー</figcaption>
+      </figure>
+
+      <h2 id="flow">仕組みの流れ</h2>
+      <pre>① 会員を登録 → 会員の番号を自動で振る
+   ▼
+② 案件を登録 → 案件の番号を自動で振る
+   ▼
+③ 応募を記録 → 名前・案件名・締切・審査の優先度を自動で表示
+   ▼
+④ 審査（合否を選ぶ）→ 決定日・通知の記録を自動で更新
+   ▼
+⑤ 案件の番号を入れて、合格した人の一覧を確かめる
+   ▼
+⑥ メニューから集計を更新</pre>
+
+      <h2 id="ideas">工夫したこと</h2>
+      <h3>締切と残りの枠の両方から優先度を出す</h3>
+      <p>締切までの日数と残りの枠の数を組み合わせて、「高（あと3日）」のように一目で分かる優先度を、シートの関数だけで出しています。</p>
+      <h3>同時に入力しても番号が重ならない</h3>
+      <p>番号を振る処理の間はほかの処理を待たせ、何人かで同時に入力しても番号が重ならないようにしています。</p>
+      <h3>LINE とつなげる準備</h3>
+      <p>会員の表に LINE の利用者の番号の列を用意し、あとで LINE でお知らせを送る仕組みを足しやすい形にしています（LINE での送信は今後の拡張です）。</p>
+
+      <h2 id="tech">使った技術</h2>
+      <table>
+        <thead><tr><th>分類</th><th>技術</th></tr></thead>
+        <tbody>
+          <tr><td>自動化</td><td>Google Apps Script</td></tr>
+          <tr><td>データの管理</td><td>Google スプレッドシート（何人かで同時に編集できる）</td></tr>
+          <tr><td>データの抽出</td><td>FILTER・XLOOKUP・QUERY・LET の関数</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="next">今後の拡張</h2>
+      <ul>
+        <li>合否が決まった時に LINE で知らせる</li>
+        <li>Googleフォームの応募を、応募の管理のシートに自動で記録する</li>
+        <li>フォロワーの数や肌のタイプで、一次の選考を自動で絞り込む</li>
+        <li>案件ごとの応募の分析（グラフ・CSV の書き出し）</li>
+      </ul>
+
+      <p class="back-link"><a href="../../">← 作品目次へ戻る</a></p>
+    </main>
+
+    <footer class="site-footer">
+      <p class="name">Misako</p>
+      <p class="role">AI Automation Engineer</p>
+      <p class="copyright">© 2026 Misako</p>
+    </footer>
+  </body>
+</html>
