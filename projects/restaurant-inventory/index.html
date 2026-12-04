@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>飲食店の在庫管理｜作品目次｜Misako</title>
+    <meta name="description" content="売上・仕入・在庫・棚卸し・廃棄をまとめて記録し、発注リストや期限のお知らせまで扱える飲食店向けの Web アプリです。" />
+    <link rel="icon" href="../../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../assets/style.css" />
+    <script src="../../assets/wrap.js" defer></script>
+  </head>
+  <body>
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-record" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-4M12 16V7M17 16v-7" /></symbol>
+    </svg>
+
+    <div class="frame-top" aria-hidden="true"></div>
+
+    <header class="page-head">
+      <div class="page-head-inner">
+        <p class="breadcrumb"><a href="../../">← 作品目次へ戻る</a></p>
+        <div class="work-meta">
+          <span class="cat-label cat-record"><svg class="ic"><use href="#i-record" /></svg>記録・集計</span><span class="kubun">小規模飲食店を想定した制作</span>
+        </div>
+        <h1>飲食店の在庫管理</h1>
+        <ul class="tags"><li>Webアプリ</li><li>React</li><li>TypeScript</li><li>Supabase</li></ul>
+      </div>
+    </header>
+
+    <main class="container detail">
+      <dl class="detail-summary">
+        <dt>困りごと</dt>
+        <dd>在庫・仕入・売上を別々に記録していて、何をどれだけ発注すればよいかや、廃棄がどれくらい出ているかがつかみにくい。</dd>
+        <dt>できること</dt>
+        <dd>売上・仕入・在庫・棚卸し・廃棄をまとめて記録できます。レシピから食材の在庫を自動で計算し、発注リストの作成、期限のお知らせ、日次・月次のレポートにも対応しています。</dd>
+      </dl>
+
+      <ul class="toc" aria-label="このページの目次">
+        <li><a href="#features">主な機能</a></li>
+        <li><a href="#screens">画面</a></li>
+        <li><a href="#flow">仕組みの流れ</a></li>
+        <li><a href="#ideas">工夫したこと</a></li>
+        <li><a href="#tech">使った技術</a></li>
+        <li><a href="#next">今後の拡張</a></li>
+      </ul>
+
+      <h2 id="features">主な機能</h2>
+      <table>
+        <thead><tr><th>機能</th><th>中身</th></tr></thead>
+        <tbody>
+          <tr><td>売上</td><td>メニューごとの売上と、現金・カードなどの支払い方法ごとの金額を記録します。2つの合計の差から、現金の過不足を自動で出します</td></tr>
+          <tr><td>仕入</td><td>仕入を記録し、前回の単価と比べて値上がり・値下がりを目立たせます。仕入先の連絡先・定休日・納品できる日も管理します</td></tr>
+          <tr><td>在庫</td><td>仕入・使った量・廃棄・棚卸しの調整から、今の在庫を自動で計算します。足りない食材と期限の近い食材を知らせます</td></tr>
+          <tr><td>発注リスト</td><td>発注が必要な食材を、仕入先ごとにまとめたリストにします。前回の仕入の内容も一緒に見られます</td></tr>
+          <tr><td>レシピ</td><td>メニューと食材を結び付けると、原価を自動で計算し、売上から使った量を記録します。登録しなくても使えます</td></tr>
+          <tr><td>廃棄</td><td>廃棄を理由ごとに記録し、金額を自動で出します。理由ごとの内訳や、食材ごとの多さをレポートで見られます</td></tr>
+          <tr><td>レポート</td><td>日ごと・月ごとの売上・利益・廃棄をまとめ、CSV で書き出したり印刷したりできます</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="screens">画面</h2>
+      <figure>
+        <img src="images/01_dashboard.png" alt="ダッシュボード。今日の売上と利益、前日との比べ、今週と今月の合計が並んでいる" loading="lazy" />
+        <figcaption>ダッシュボード（テストのデータ）</figcaption>
+      </figure>
+      <figure>
+        <img src="images/04_inventory.png" alt="在庫の一覧。在庫あり・要発注・在庫切れの数と、食材ごとの在庫が並んでいる" loading="lazy" />
+        <figcaption>在庫の一覧（テストのデータ）</figcaption>
+      </figure>
+
+      <h2 id="flow">仕組みの流れ</h2>
+      <pre>仕入を記録する（仕入先・数量・単価・期限）
+   ▼
+売上を記録する（メニューごとの数と支払い方法）
+   └─ レシピがあれば、使った食材の量も自動で記録
+   ▼
+在庫を自動で計算する（仕入 − 使った量 − 廃棄 ＋ 調整）
+   ├─ 足りない食材 → 発注リストを作る
+   └─ 期限の近い食材 → ダッシュボードで知らせる
+   ▼
+日ごと・月ごとのレポートで振り返る</pre>
+
+      <h2 id="ideas">工夫したこと</h2>
+      <h3>少しずつ使い始められる</h3>
+      <p>全部のメニューのレシピを登録するのは手間がかかるので、レシピは登録しなくても使えるようにしています。登録したメニューから、原価と使った量の計算が自動になります。</p>
+      <h3>発注の場面で使えるリスト</h3>
+      <p>発注リストは仕入先ごとにまとめ、連絡先や納品できる日も一緒に出します。リストを見ながら、そのまま電話や注文ができます。</p>
+      <h3>ひと目で分かる表示</h3>
+      <p>在庫の状態は「在庫あり・要発注・在庫切れ」の3つに色で分け、機能ごとにも色を分けています。前日や前の週との比べも、増えたか減ったかを色と矢印で示します。</p>
+
+      <h2 id="tech">使った技術</h2>
+      <table>
+        <thead><tr><th>分類</th><th>技術</th></tr></thead>
+        <tbody>
+          <tr><td>画面</td><td>React・TypeScript・Tailwind CSS（Vite）</td></tr>
+          <tr><td>データの管理</td><td>Supabase（PostgreSQL）</td></tr>
+          <tr><td>公開</td><td>Vercel</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="next">今後の拡張</h2>
+      <ul>
+        <li>複数の店舗への対応</li>
+        <li>レジの CSV の取り込み</li>
+        <li>バーコードでの管理</li>
+        <li>メールでのお知らせ</li>
+        <li>PDF の書き出し</li>
+      </ul>
+
+      <p class="back-link"><a href="../../">← 作品目次へ戻る</a></p>
+    </main>
+
+    <footer class="site-footer">
+      <p class="name">Misako</p>
+      <p class="role">AI Automation Engineer</p>
+      <p class="copyright">© 2026 Misako</p>
+    </footer>
+  </body>
+</html>

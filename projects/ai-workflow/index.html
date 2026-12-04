@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI 業務整理アシスタント｜作品目次｜Misako</title>
+    <meta name="description" content="届いた相談を AI が整理し、返信文の下書きから案件の管理・日報・月ごとの振り返りまでを1つの画面で続けて行える Web アプリです。" />
+    <link rel="icon" href="../../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../assets/style.css" />
+    <script src="../../assets/wrap.js" defer></script>
+  </head>
+  <body>
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-document" viewBox="0 0 24 24"><path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4M13 3l5 5M13 3v5h5" /><circle cx="16" cy="16" r="3" /><path d="M18.3 18.3 21 21" /></symbol>
+    </svg>
+
+    <div class="frame-top" aria-hidden="true"></div>
+
+    <header class="page-head">
+      <div class="page-head-inner">
+        <p class="breadcrumb"><a href="../../">← 作品目次へ戻る</a></p>
+        <div class="work-meta">
+          <span class="cat-label cat-document"><svg class="ic"><use href="#i-document" /></svg>文書の検索・整理・資料づくり</span><span class="kubun">自分の業務で使用中</span>
+        </div>
+        <h1>AI 業務整理アシスタント</h1>
+        <ul class="tags"><li>Webアプリ＋AI</li><li>Next.js</li><li>Supabase</li><li>Gemini API</li></ul>
+      </div>
+    </header>
+
+    <main class="container detail">
+      <dl class="detail-summary">
+        <dt>困りごと</dt>
+        <dd>相談の整理・返信文・日報・振り返りを別々のツールで行っていて、仕事の流れが途切れてしまう。</dd>
+        <dt>できること</dt>
+        <dd>届いた相談を貼り付けると、AI が要点と確認したいことを整理し、返信文の下書きを作ります。案件の管理から日報、月ごとの振り返りまで、1つの画面で続けて行えます。</dd>
+      </dl>
+
+      <ul class="toc" aria-label="このページの目次">
+        <li><a href="#features">主な機能</a></li>
+        <li><a href="#screens">画面</a></li>
+        <li><a href="#flow">仕組みの流れ</a></li>
+        <li><a href="#ideas">工夫したこと</a></li>
+        <li><a href="#tech">使った技術</a></li>
+        <li><a href="#next">今後の拡張</a></li>
+      </ul>
+
+      <h2 id="features">主な機能</h2>
+      <table>
+        <thead><tr><th>機能</th><th>中身</th></tr></thead>
+        <tbody>
+          <tr><td>相談の整理</td><td>LINE やメールで届いた相談の文を貼り付けると、AI が要点・足りない情報・確認したいこと・気を付ける点を整理します</td></tr>
+          <tr><td>返信文の下書き</td><td>相談の内容から、返信文の下書きを3通り作ります</td></tr>
+          <tr><td>案件の管理</td><td>相談を案件ごとにまとめ、状態とメモを管理します。やり取りの流れを時間の順に見返せます</td></tr>
+          <tr><td>日報</td><td>自由に書いた日報や、ひな形で書いた日報を、AI が読みやすく整えます</td></tr>
+          <tr><td>月ごとの振り返り</td><td>1か月の記録から、AI が振り返りをまとめ、次の月の目標を立てる手助けをします</td></tr>
+          <tr><td>作業時間の記録</td><td>案件ごとにかかった時間を記録し、次の相談の時に作業の見込みを立てる参考にします</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="screens">画面</h2>
+      <figure>
+        <img src="images/consultation.png" alt="新しい相談を登録する画面。タイトル・入手元・案件への結び付け・本文を入れる" loading="lazy" />
+        <figcaption>相談の登録</figcaption>
+      </figure>
+      <figure>
+        <img src="images/projects.png" alt="案件の一覧の画面。状態ごとに案件が並んでいる" loading="lazy" />
+        <figcaption>案件の一覧（中身はぼかしています）</figcaption>
+      </figure>
+
+      <h2 id="flow">仕組みの流れ</h2>
+      <pre>相談の文を貼り付ける
+   ▼
+AI が要点・確認したいこと・気を付ける点を整理する
+   └─ 返信文の下書きを3通り作る
+   ▼
+案件として残す（状態・メモ・やり取りの流れ）
+   ▼
+日報を書く（AI が整える）
+   ▼
+月の終わりに、AI が振り返りをまとめる</pre>
+
+      <h2 id="ideas">工夫したこと</h2>
+      <h3>決めるのは使う人</h3>
+      <p>AI には、情報の整理と判断の材料を出すところまでを任せています。受けるかどうかや返信の中身は、使う人が決めるようにしています。</p>
+      <h3>相談から振り返りまでを1つの流れに</h3>
+      <p>AI とのやり取りをその場限りにせず、相談・案件・日報・振り返りをつなげて残します。過去の相談や記録を、あとから振り返りに使えます。</p>
+      <h3>毎日使える形に</h3>
+      <p>毎日の仕事で使うことを前提に、操作を少なくし、必要な機能から少しずつ足していける作りにしています。</p>
+
+      <h2 id="tech">使った技術</h2>
+      <table>
+        <thead><tr><th>分類</th><th>技術</th></tr></thead>
+        <tbody>
+          <tr><td>画面と処理</td><td>Next.js・React・TypeScript・Tailwind CSS</td></tr>
+          <tr><td>データの管理とログイン</td><td>Supabase（データベース・認証・ファイルの保存）</td></tr>
+          <tr><td>AI</td><td>Gemini API</td></tr>
+          <tr><td>公開</td><td>Vercel</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="next">今後の拡張</h2>
+      <ul>
+        <li>PDF や画像の添付</li>
+        <li>ダッシュボードでの分析</li>
+        <li>スマートフォンでの使いやすさの改善</li>
+      </ul>
+
+      <p class="back-link"><a href="../../">← 作品目次へ戻る</a></p>
+    </main>
+
+    <footer class="site-footer">
+      <p class="name">Misako</p>
+      <p class="role">AI Automation Engineer</p>
+      <p class="copyright">© 2026 Misako</p>
+    </footer>
+  </body>
+</html>

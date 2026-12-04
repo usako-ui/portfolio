@@ -555,6 +555,37 @@ img {
   max-width: 52rem;
 }
 
+/* 詳細ページの本文の折り返し：ページ全体の keep-all だと日本語が言葉の途中で折れるため、本文だけふつうの折り返しに戻す。
+   「。」「、」は行の頭に来ない（line-break: strict）。対応するブラウザだけ文節で折り返す（auto-phrase）。対応しないブラウザはふつうの折り返し（サイトの .phrase-wrap と同じ考え方） */
+.detail-summary dd,
+.detail p,
+.detail ul:not(.toc) li,
+.detail td {
+  word-break: normal;
+  overflow-wrap: break-word;
+  line-break: strict;
+}
+
+@supports (word-break: auto-phrase) {
+  .detail-summary dd,
+  .detail p,
+  .detail ul:not(.toc) li,
+  .detail td {
+    word-break: auto-phrase;
+  }
+}
+
+/* assets/wrap.js が分けた「文」と「、のまとまり」：文は新しい行から、まとまりの間でだけ折り返す。
+   まとまりが1行に入らない時だけ、その中で折り返す（上の決まりを受け継ぐ） */
+.detail .sentence {
+  display: block;
+}
+
+.detail .clause {
+  display: inline-block;
+  max-width: 100%;
+}
+
 .detail h2 {
   margin: 48px 0 12px;
   padding-left: 12px;
